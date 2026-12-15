@@ -1,38 +1,183 @@
+/* ===== Shayan theme (wwwroot/css/site.css) ===== */
+:root {
+    --sh-dark: #0a3a2c;
+    --sh-mid: #0f6b52;
+    --sh-accent: #22b58f;
+    --sh-light: #c9efe2;
+    --sh-bg: #f6fbf9;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    background: var(--sh-bg);
+    color: #1b1b1b;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    body > .container {
+        flex: 1 0 auto;
+    }
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* ---------- Navbar ---------- */
+.sh-navbar {
+    background: linear-gradient(90deg, #0a3a2c 0%, #0f6b52 100%);
+    padding: 12px 0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+}
+
+.sh-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff !important;
+}
+
+    .sh-nav-brand i {
+        font-size: 26px;
+        color: var(--sh-light);
+    }
+
+.sh-link {
+    color: rgba(255, 255, 255, .85) !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 20px;
+    transition: background .2s, color .2s;
+}
+
+    .sh-link:hover {
+        background: rgba(255, 255, 255, .14);
+        color: #fff !important;
+    }
+
+.sh-toggler {
+    border: 0;
+    color: #fff;
+    font-size: 30px;
+    padding: 0 6px;
+}
+
+    .sh-toggler:focus {
+        box-shadow: none;
+    }
+
+.sh-btn-outline {
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    border-radius: 24px;
+    padding: 7px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+}
+
+    .sh-btn-outline:hover {
+        background: #fff;
+        color: var(--sh-dark);
+    }
+
+.sh-btn-solid {
+    background: var(--sh-light);
+    color: var(--sh-dark);
+    border: 1.5px solid var(--sh-light);
+    border-radius: 24px;
+    padding: 7px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+}
+
+    .sh-btn-solid:hover {
+        background: #fff;
+        color: var(--sh-dark);
+    }
+
+/* ---------- Footer ---------- */
+.sh-footer {
+    margin-top: auto;
+    background: linear-gradient(180deg, #0a3a2c 0%, #06241b 100%);
+    color: rgba(255, 255, 255, .8);
+    padding: 50px 0 20px;
+}
+
+    .sh-footer .sh-nav-brand {
+        font-size: 22px;
+    }
+
+.sh-footer-text {
+    font-size: 14px;
+    max-width: 360px;
+}
+
+.sh-footer-title {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.sh-footer ul li {
+    margin-bottom: 8px;
+}
+
+.sh-footer a {
+    color: rgba(255, 255, 255, .75);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+    .sh-footer a:hover {
+        color: var(--sh-light);
+    }
+
+.sh-footer-bottom {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .6);
+}
+
+/* ---------- Common bootstrap overrides ---------- */
+.btn-primary {
+    background: var(--sh-dark);
+    border-color: var(--sh-dark);
+    border-radius: 24px;
+}
+
+    .btn-primary:hover {
+        background: var(--sh-mid);
+        border-color: var(--sh-mid);
+    }
+
+a {
+    color: var(--sh-mid);
+}
+
+    a:hover {
+        color: var(--sh-dark);
+    }
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--sh-accent);
+    box-shadow: 0 0 0 .2rem rgba(34, 181, 143, .25);
 }

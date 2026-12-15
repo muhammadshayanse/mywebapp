@@ -1,1 +1,264 @@
-﻿
+﻿@{
+    ViewBag.Title = "Login";
+    ViewData["AuthPage"] = true;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+    .sh-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 14px;
+        background: radial-gradient(ellipse at top, #1fcf9f 0%, #0b3d2e 35%, #050f0b 75%);
+        font-family: 'Inter', sans-serif;
+    }
+
+    .sh-card {
+        width: 100%;
+        max-width: 1100px;
+        min-height: 690px;
+        background: #fff;
+        border-radius: 28px;
+        padding: 12px;
+        display: flex;
+        box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    .sh-left {
+        flex: 1 1 52%;
+        border-radius: 22px;
+        padding: 50px 48px;
+        color: #fff;
+        background: radial-gradient(ellipse at 50% 0%, #22b58f 0%, #0f6b52 40%, #0a3a2c 100%);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+        .sh-brand i {
+            font-size: 28px;
+        }
+
+    .sh-left h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 46px;
+        letter-spacing: .5px;
+        margin: 70px 0 8px;
+    }
+
+    .sh-left .sub {
+        opacity: .9;
+        margin-bottom: 40px;
+    }
+
+    .sh-feature {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 26px;
+    }
+
+        .sh-feature .ico {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            flex: 0 0 52px;
+            background: #c9efe2;
+            color: #0a3a2c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .sh-feature h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 3px;
+        }
+
+        .sh-feature p {
+            margin: 0;
+            font-size: 14px;
+            opacity: .9;
+        }
+
+    .sh-right {
+        flex: 1 1 48%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 40px;
+    }
+
+    .sh-form {
+        width: 100%;
+        max-width: 380px;
+    }
+
+        .sh-form h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .sh-form label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #000;
+        }
+
+        .sh-form .form-control {
+            background: #f4f4f4;
+            border: 0;
+            border-radius: 12px;
+            height: 46px;
+            font-size: 13px;
+            padding: 0 16px;
+        }
+
+            .sh-form .form-control:focus {
+                box-shadow: 0 0 0 2px #0a3a2c33;
+                background: #f4f4f4;
+            }
+
+    .sh-forgot {
+        font-size: 12px;
+        font-weight: 700;
+        color: #000;
+        text-decoration: underline;
+    }
+
+    .sh-btn {
+        width: 100%;
+        height: 56px;
+        border: 0;
+        border-radius: 30px;
+        background: #0a3a2c;
+        color: #fff;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        margin-top: 34px;
+        transition: background .2s;
+    }
+
+        .sh-btn:hover {
+            background: #0f5a44;
+        }
+
+    .sh-alt {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 20px;
+        color: #222;
+    }
+
+        .sh-alt a {
+            font-weight: 700;
+            color: #000;
+            text-decoration: underline;
+        }
+
+    @@media (max-width: 860px) {
+        .sh-left {
+            display: none;
+        }
+
+        .sh-card {
+            min-height: auto;
+        }
+
+        .sh-right {
+            padding: 40px 20px;
+        }
+    }
+</style>
+
+<div class="sh-page">
+    <div class="sh-card">
+
+        <!-- Left panel -->
+        <div class="sh-left">
+            <div class="sh-brand"><i class="bi bi-bag-heart-fill"></i> Shayan</div>
+
+            <h1>WELCOME BACK.</h1>
+            <div class="sub">Log in and continue your journey with Shayan.</div>
+
+            <div class="sh-feature">
+                <div class="ico"><i class="bi bi-shop"></i></div>
+                <div>
+                    <h6>Manage your work</h6>
+                    <p>Orders, products, customers, and reports in one place.</p>
+                </div>
+            </div>
+            <div class="sh-feature">
+                <div class="ico"><i class="bi bi-cart3"></i></div>
+                <div>
+                    <h6>Stay connected</h6>
+                    <p>Payments, deliveries, and operations always in sync.</p>
+                </div>
+            </div>
+            <div class="sh-feature">
+                <div class="ico"><i class="bi bi-graph-up-arrow"></i></div>
+                <div>
+                    <h6>Keep growing</h6>
+                    <p>Use Shayan's smart tools to find your next opportunity.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right panel -->
+        <div class="sh-right">
+            <div class="sh-form">
+                <h2>Welcome back</h2>
+
+                <form method="post" action="/Account/Login">
+                    <div class="mb-3">
+                        <label for="Username">Username</label>
+                        <input type="text" id="Username" name="Username" class="form-control" placeholder="Enter your username" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Email">Email address</label>
+                        <input type="email" id="Email" name="Email" class="form-control" placeholder="you@example.com" required />
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="Password">Password</label>
+                        <input type="password" id="Password" name="Password" class="form-control" placeholder="Enter your password" required />
+                    </div>
+
+                    <a href="#" class="sh-forgot">Forgot password?</a>
+
+                    <button type="submit" class="sh-btn">Sign in &nbsp;<i class="bi bi-arrow-up-right"></i></button>
+                </form>
+
+                <div class="sh-alt">
+                    Don't have a account?
+                    <a asp-action="Registration">Create your account</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
