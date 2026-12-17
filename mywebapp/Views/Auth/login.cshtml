@@ -231,12 +231,13 @@
         <div class="sh-right">
             <div class="sh-form">
                 <h2>Welcome back</h2>
-
-                <form method="post" action="/Account/Login">
-                    <div class="mb-3">
-                        <label for="Username">Username</label>
-                        <input type="text" id="Username" name="Username" class="form-control" placeholder="Enter your username" required />
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.ErrorMessage
                     </div>
+                }
+                <form method="post" action="/Auth/LoginUser">
 
                     <div class="mb-3">
                         <label for="Email">Email address</label>

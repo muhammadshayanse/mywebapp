@@ -53,6 +53,7 @@ namespace mywebapp.Controllers
             return RedirectToAction("login");
         }
 
+        [HttpPost]
         public async Task<IActionResult> LoginUser(UserDto dto)
         {
             var isUserExist = await _context.Users.FirstOrDefaultAsync(x => x.Email == dto.Email);
