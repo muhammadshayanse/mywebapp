@@ -16,7 +16,7 @@ namespace mywebapp.Controllers
             return View();
         }
 
-        public IActionResult Registration()
+        public IActionResult Register()
         {
             return View();
         }
@@ -48,10 +48,34 @@ namespace mywebapp.Controllers
             else
             {
                 ViewBag.ErrorMessage = "User with this email already exists.";
-                return View("Registeration");
+                return View("Register");
             }
             return RedirectToAction("login");
+        }
+
+        public async Task<IActionResult> LoginUser(UserDto dto)
+        {
+            var isUserExist = await _context.Users.FirstOrDefaultAsync(x => x.Email == dto.Email);
+            if (isUserExist == null)
+            {
+                ViewBag.ErrorMessage = "User Not Found";
+                return View("Login");
+            }
+            else
+            {
+                if (isUserExist.Password == dto.Password)
+                {
+                    TempData["Success Message"] = "Login Successful";
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = "Invalid Password";
+                    return View("Login");
+                }
+            }
         }
     }
 
 };
+

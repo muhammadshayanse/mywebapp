@@ -226,6 +226,13 @@
         <div class="sh-right">
             <div class="sh-form">
                 <h2>Create your<br />account</h2>
+                
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger text-center">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
 
                 <form asp-action="CreateUser">
                     <div class="mb-3">
