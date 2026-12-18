@@ -11,8 +11,8 @@ using mywebapp.Data;
 namespace mywebapp.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261215122702_update-migratio")]
-partial class _20261215122702_updatemigratio
+[Migration("20261218074728_Products")]
+partial class _20261218074728_Products
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,6 +23,34 @@ partial class _20261215122702_updatemigratio
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("mywebapp.Models.Product", b =>
+            {
+                var productId = b.Property<int>("ProductId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(productId);
+
+                b.Property<string>("ProductDescription")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ProductName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<double>("ProductPrice")
+                    .HasColumnType("float");
+
+                b.Property<string>("ProductVariation")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("ProductId");
+
+                b.ToTable("Products");
+            });
 
         modelBuilder.Entity("mywebapp.Models.Users", b =>
             {

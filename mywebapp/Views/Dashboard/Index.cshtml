@@ -1,0 +1,194 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    ViewData["AuthPage"] = true;
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<div class="sh-dash">
+
+    <!-- ================= Sidebar ================= -->
+    <aside class="sh-side">
+        <div class="sh-side-inner">
+            <div class="sh-side-title">Menu</div>
+            <a href="#overview" data-section="overview" class="active"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+            <a href="#products" data-section="products"><i class="bi bi-box-seam"></i> Products</a>
+            <a href="#categories" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
+            <a href="#orders" data-section="orders"><i class="bi bi-bag"></i> Orders</a>
+            <a href="#customers" data-section="customers"><i class="bi bi-people"></i> Customers</a>
+        </div>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <div class="sh-dash-main">
+
+        <!-- ---------- Overview ---------- -->
+        <section class="sh-section active" id="sec-overview">
+
+            <div class="sh-banner">
+                <div>
+                    <h1>Welcome back</h1>
+                    <p>Here's what's happening with Shayan today.</p>
+                </div>
+                <a href="#products" data-section="products" class="btn sh-btn-solid">Add product <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="sh-stats">
+                <div class="sh-stat">
+                    <div class="ico"><i class="bi bi-bag"></i></div>
+                    <div><small>Total Orders</small><h3>--</h3></div>
+                </div>
+                <div class="sh-stat">
+                    <div class="ico"><i class="bi bi-box-seam"></i></div>
+                    <div><small>Products</small><h3 id="statProducts">0</h3></div>
+                </div>
+                <div class="sh-stat">
+                    <div class="ico"><i class="bi bi-people"></i></div>
+                    <div><small>Customers</small><h3>--</h3></div>
+                </div>
+                <div class="sh-stat">
+                    <div class="ico"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div><small>Revenue</small><h3>--</h3></div>
+                </div>
+            </div>
+
+            <div class="sh-grid">
+                <div class="sh-panel">
+                    <div class="sh-panel-head"><h5>Overview</h5></div>
+                    <div class="sh-placeholder">
+                        <i class="bi bi-bar-chart-line"></i>
+                        Chart will appear here
+                    </div>
+                </div>
+                <div class="sh-panel">
+                    <div class="sh-panel-head"><h5>Recent activity</h5></div>
+                    <div class="sh-placeholder">
+                        <i class="bi bi-clock-history"></i>
+                        Nothing here yet
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- Products ---------- -->
+        <section class="sh-section" id="sec-products">
+
+            <div class="sh-page-head">
+                <div>
+                    <h1>Products</h1>
+                    <p>Add, update and delete your products.</p>
+                </div>
+                <button type="button" class="btn sh-btn-dark" id="btnAdd">
+                    <i class="bi bi-plus-lg"></i> Add product
+                </button>
+            </div>
+
+            <div class="sh-panel">
+                <div class="sh-empty" id="emptyState">
+                    <i class="bi bi-box-seam"></i>
+                    No products yet. Click <strong>Add product</strong> to create your first one.
+                </div>
+
+                <div class="table-responsive" id="tableWrap" style="display:none;">
+                    <table class="sh-data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Product name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Variations</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- Coming soon (Categories, Orders, Customers) ---------- -->
+        <section class="sh-section" id="sec-soon">
+            <div class="sh-page-head">
+                <div>
+                    <h1 id="soonTitle">Coming soon</h1>
+                    <p>This section will be added next.</p>
+                </div>
+            </div>
+            <div class="sh-panel">
+                <div class="sh-empty">
+                    <i class="bi bi-hourglass-split"></i>
+                    Nothing here yet.
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- ================= Add / Edit product modal ================= -->
+<div class="modal fade sh-modal" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <form id="productForm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="productModalTitle">Add product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="pId" value="0" />
+
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label for="pName">Product name</label>
+                            <input type="text" id="pName" class="form-control" placeholder="Enter product name" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="pPrice">Price (Rs)</label>
+                            <input type="number" id="pPrice" class="form-control" step="0.01" min="0" placeholder="0.00" required />
+                        </div>
+                        <div class="col-12">
+                            <label for="pDescription">Description</label>
+                            <textarea id="pDescription" class="form-control" rows="3" placeholder="Write a short description"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="mb-0">Product variations</label>
+                                <button type="button" class="sh-link-btn" id="btnAddVariation"><i class="bi bi-plus-circle"></i> Add variation</button>
+                            </div>
+                            <div id="variationRows"></div>
+                            <small class="text-muted">Example: "Size - Large" with extra price 200. Leave extra price empty if there is none.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn sh-btn-dark">Save product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ================= Delete confirm modal ================= -->
+<div class="modal fade sh-modal" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center pt-4">
+                <div style="font-size:42px;color:#c0392b;"><i class="bi bi-trash3"></i></div>
+                <h5 class="modal-title mt-2">Delete product?</h5>
+                <p class="text-muted mt-2 mb-0">"<span id="delName"></span>" will be removed.</p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn sh-btn-danger" id="btnConfirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/js/dashboard.js" asp-append-version="true"></script>
+}

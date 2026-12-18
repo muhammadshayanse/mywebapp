@@ -13,7 +13,7 @@
 </head>
 <body>
     @{
-        // Login / Registration jaise full-width pages me ViewData["AuthPage"] = true hota hai.
+        // Login, Register aur Dashboard jaise full-width pages me ViewData["AuthPage"] = true hota hai.
         // Navbar aur footer har page par dikhte hain, sirf body ka container hat jata hai.
         var isFullWidth = ViewData["AuthPage"] as bool? ?? false;
     }
@@ -21,7 +21,7 @@
     <header>
         <nav class="navbar navbar-expand-md sh-navbar sticky-top">
             <div class="container">
-                <a class="navbar-brand sh-nav-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <a class="navbar-brand sh-nav-brand" asp-controller="Dashboard" asp-action="Index">
                     <i class="bi bi-bag-heart-fill"></i> Shayan
                 </a>
                 <button class="navbar-toggler sh-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shNav"
@@ -31,15 +31,12 @@
                 <div class="collapse navbar-collapse" id="shNav">
                     <ul class="navbar-nav me-auto ms-md-4">
                         <li class="nav-item">
-                            <a class="nav-link sh-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sh-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link sh-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
                         </li>
                     </ul>
                     <div class="d-flex gap-2 mt-3 mt-md-0">
-                        <a class="btn sh-btn-outline" asp-area="" asp-controller="Account" asp-action="Login">Sign in</a>
-                        <a class="btn sh-btn-solid" asp-area="" asp-controller="Account" asp-action="Registration">Get started <i class="bi bi-arrow-up-right"></i></a>
+                        <a class="btn sh-btn-outline" asp-controller="Auth" asp-action="Login">Sign in</a>
+                        <a class="btn sh-btn-solid" asp-controller="Auth" asp-action="Register">Get started <i class="bi bi-arrow-up-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -71,15 +68,14 @@
                 <div class="col-6 col-md-3">
                     <h6 class="sh-footer-title">Quick links</h6>
                     <ul class="list-unstyled mb-0">
-                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
-                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                        <li><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-4">
                     <h6 class="sh-footer-title">Account</h6>
                     <ul class="list-unstyled mb-0">
-                        <li><a asp-area="" asp-controller="Account" asp-action="Login">Sign in</a></li>
-                        <li><a asp-area="" asp-controller="Account" asp-action="Registration">Create account</a></li>
+                        <li><a asp-controller="Auth" asp-action="Login">Sign in</a></li>
+                        <li><a asp-controller="Auth" asp-action="Register">Create account</a></li>
                     </ul>
                 </div>
             </div>

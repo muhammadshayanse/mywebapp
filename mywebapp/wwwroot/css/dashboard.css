@@ -1,0 +1,525 @@
+﻿/* ===== Dashboard / Admin panel (wwwroot/css/dashboard.css) ===== */
+
+/* Navbar aur footer ke beech poora page, sidebar left edge se chipka hua */
+.sh-dash {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr); /* left: sidebar, right: content */
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 76px);
+}
+
+/* ---------- Sidebar ---------- */
+.sh-side {
+    grid-column: 1;
+    width: 260px;
+    color: #fff;
+    background: linear-gradient(180deg, #0f6b52 0%, #0a3a2c 55%, #06241b 100%);
+    box-shadow: 4px 0 18px rgba(0,0,0,.12);
+}
+
+.sh-side-inner {
+    position: sticky;
+    top: 76px; /* navbar ki height */
+    padding: 26px 16px;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+}
+
+.sh-side-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .7;
+    margin: 0 12px 14px;
+}
+
+.sh-side a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    border-radius: 14px;
+    color: rgba(255,255,255,.9);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background .2s;
+}
+
+    .sh-side a i {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(201,239,226,.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .sh-side a:hover {
+        background: rgba(255,255,255,.12);
+        color: #fff;
+    }
+
+    .sh-side a.active {
+        background: #c9efe2;
+        color: #0a3a2c;
+    }
+
+        .sh-side a.active i {
+            background: #0a3a2c;
+            color: #c9efe2;
+        }
+
+/* ---------- Main + sections ---------- */
+.sh-dash-main {
+    grid-column: 2;
+    min-width: 0;
+    padding: 24px 28px 32px;
+}
+
+.sh-section {
+    display: none;
+}
+
+    .sh-section.active {
+        display: block;
+        animation: shFade .25s ease;
+    }
+
+@keyframes shFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.sh-banner {
+    border-radius: 22px;
+    padding: 34px 36px;
+    color: #fff;
+    background: radial-gradient(ellipse at 20% 0%, #22b58f 0%, #0f6b52 45%, #0a3a2c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+    .sh-banner h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        margin: 0 0 6px;
+    }
+
+    .sh-banner p {
+        margin: 0;
+        opacity: .9;
+    }
+
+    .sh-banner .sh-btn-solid {
+        white-space: nowrap;
+    }
+
+/* ---------- Stat cards ---------- */
+.sh-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.sh-stat {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 6px 20px rgba(10,58,44,.08);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+    .sh-stat .ico {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        border-radius: 14px;
+        background: #c9efe2;
+        color: #0a3a2c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .sh-stat small {
+        color: #6b7a75;
+        font-size: 13px;
+        display: block;
+    }
+
+    .sh-stat h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        margin: 2px 0 0;
+        color: #0a3a2c;
+    }
+
+/* ---------- Panels ---------- */
+.sh-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.sh-panel {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(10,58,44,.08);
+}
+
+.sh-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+    .sh-panel-head h5 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        margin: 0;
+        color: #0a3a2c;
+    }
+
+.sh-placeholder {
+    min-height: 240px;
+    border: 2px dashed #c9efe2;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8aa39b;
+    font-size: 14px;
+    gap: 8px;
+}
+
+    .sh-placeholder i {
+        font-size: 34px;
+        color: #22b58f;
+    }
+
+/* ---------- Page header ---------- */
+.sh-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+    .sh-page-head h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #0a3a2c;
+        margin: 0;
+    }
+
+    .sh-page-head p {
+        margin: 2px 0 0;
+        color: #6b7a75;
+    }
+
+/* ---------- Buttons ---------- */
+.sh-btn-dark, .sh-btn-light, .sh-btn-danger {
+    border: 0;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    transition: background .2s;
+}
+
+.sh-btn-dark {
+    background: #0a3a2c;
+    color: #fff;
+}
+
+    .sh-btn-dark:hover {
+        background: #0f5a44;
+        color: #fff;
+    }
+
+.sh-btn-light {
+    background: #eef3f1;
+    color: #0a3a2c;
+}
+
+    .sh-btn-light:hover {
+        background: #dfe9e5;
+        color: #0a3a2c;
+    }
+
+.sh-btn-danger {
+    background: #c0392b;
+    color: #fff;
+}
+
+    .sh-btn-danger:hover {
+        background: #a93226;
+        color: #fff;
+    }
+
+/* ---------- Data table ---------- */
+.sh-data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+    .sh-data-table th {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7a75;
+        padding: 0 14px 4px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .sh-data-table td {
+        background: #f4f9f7;
+        padding: 14px;
+        font-size: 14px;
+        color: #1b1b1b;
+        vertical-align: middle;
+    }
+
+        .sh-data-table td:first-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .sh-data-table td:last-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+    .sh-data-table .sh-desc {
+        max-width: 280px;
+        color: #55645f;
+    }
+
+.sh-badge {
+    display: inline-block;
+    background: #c9efe2;
+    color: #0a3a2c;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+}
+
+.sh-icon-btn {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-left: 6px;
+    transition: transform .15s, background .2s;
+}
+
+    .sh-icon-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .sh-icon-btn.edit {
+        background: #c9efe2;
+        color: #0a3a2c;
+    }
+
+        .sh-icon-btn.edit:hover {
+            background: #b2e5d3;
+        }
+
+    .sh-icon-btn.delete {
+        background: #fde8e8;
+        color: #c0392b;
+    }
+
+        .sh-icon-btn.delete:hover {
+            background: #fbd3d3;
+        }
+
+.sh-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8aa39b;
+}
+
+    .sh-empty i {
+        font-size: 44px;
+        color: #22b58f;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+/* ---------- Modal form ---------- */
+.sh-modal .modal-content {
+    border: 0;
+    border-radius: 22px;
+    padding: 6px;
+}
+
+.sh-modal .modal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: #0a3a2c;
+}
+
+.sh-modal label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.sh-modal .form-control {
+    background: #f4f4f4;
+    border: 0;
+    border-radius: 12px;
+    min-height: 46px;
+    font-size: 14px;
+    padding: 10px 16px;
+}
+
+    .sh-modal .form-control:focus {
+        background: #f4f4f4;
+    }
+
+.sh-var-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+    .sh-var-row .name {
+        flex: 1 1 60%;
+    }
+
+    .sh-var-row .price {
+        flex: 0 0 140px;
+    }
+
+.sh-var-remove {
+    flex: 0 0 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+.sh-link-btn {
+    background: none;
+    border: 0;
+    color: #0f6b52;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0;
+}
+
+    .sh-link-btn:hover {
+        color: #0a3a2c;
+    }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .sh-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sh-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .sh-dash {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .sh-side {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .sh-dash-main {
+        grid-column: 1;
+    }
+
+    .sh-side-inner {
+        position: static;
+        max-height: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 14px 16px;
+    }
+
+    .sh-dash-main {
+        padding: 16px;
+    }
+
+    .sh-side-title {
+        display: none;
+    }
+
+    .sh-side a {
+        margin: 0;
+        padding: 8px 12px;
+    }
+
+        .sh-side a i {
+            width: 30px;
+            height: 30px;
+        }
+}
+
+@media (max-width: 520px) {
+    .sh-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sh-banner h1 {
+        font-size: 26px;
+    }
+
+    .sh-var-row {
+        flex-wrap: wrap;
+    }
+
+        .sh-var-row .price {
+            flex: 1 1 auto;
+        }
+}

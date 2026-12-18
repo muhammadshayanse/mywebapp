@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215122741_UpdateUserName";
+    public override string LastMigrationId => "20261218074728_Products";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,6 +25,34 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("mywebapp.Models.Product", b =>
+            {
+                var productId = b.Property<int>("ProductId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(productId);
+
+                b.Property<string>("ProductDescription")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ProductName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<double>("ProductPrice")
+                    .HasColumnType("float");
+
+                b.Property<string>("ProductVariation")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("ProductId");
+
+                b.ToTable("Products");
+            });
 
         modelBuilder.Entity("mywebapp.Models.Users", b =>
             {

@@ -67,7 +67,7 @@ namespace mywebapp.Controllers
                 if (isUserExist.Password == dto.Password)
                 {
                     TempData["Success Message"] = "Login Successful";
-                    return RedirectToAction("Index", "Home");
+                    return RedirectToAction("Index", "Dashboard");
                 }
                 else
                 {
