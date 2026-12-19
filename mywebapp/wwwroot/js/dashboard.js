@@ -7,7 +7,7 @@
     --------------------------------------------------------- */
     // Navbar ki asli height CSS variable me daalo (sidebar isi ke neeche se shuru hota hai)
     function setNavHeight() {
-        var nav = document.querySelector('.sh-navbar');
+        var nav = document.querySelector('.sh-dnav');
         if (nav) document.documentElement.style.setProperty('--sh-nav-h', nav.offsetHeight + 'px');
     }
     setNavHeight();

@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Shayan</title>
+    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -31,7 +33,7 @@
                 <div class="collapse navbar-collapse" id="shNav">
                     <ul class="navbar-nav me-auto ms-md-4">
                         <li class="nav-item">
-                            <a class="nav-link sh-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                            <a class="nav-link sh-link" asp-controller="#" asp-action="Index">Home</a>
                         </li>
                     </ul>
                     <div class="d-flex gap-2 mt-3 mt-md-0">
@@ -68,7 +70,7 @@
                 <div class="col-6 col-md-3">
                     <h6 class="sh-footer-title">Quick links</h6>
                     <ul class="list-unstyled mb-0">
-                        <li><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                        <li><a asp-controller="#" asp-action="Index">Home</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-4">

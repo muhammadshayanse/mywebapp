@@ -1,12 +1,108 @@
 ﻿/* ===== Dashboard / Admin panel (wwwroot/css/dashboard.css) ===== */
 
 /* Navbar aur footer ke beech poora page, sidebar left edge se chipka hua */
-/* Navbar upar fixed rehta hai (scroll par ghayab nahi hota), sidebar isi ke neeche se shuru hota hai */
-body > header {
+/* ---------- Dashboard navbar ----------
+   Upar fixed rehta hai (scroll par ghayab nahi hota), sidebar isi ke neeche se shuru hota hai */
+/* Navbar Brand - Remove Underline */
+ .sh-nav-brand {
+    text-decoration: none;
+    color: #fff;
+ }
+
+ .sh-nav-brand:hover {
+   text-decoration: none;
+   color: #c9efe2;
+ }
+.sh-dnav {
     position: sticky;
     top: 0;
     z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #0a3a2c 0%, #0f6b52 100%);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
 }
+
+.sh-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 30px;
+    padding: 5px 14px 5px 5px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    transition: background .2s;
+}
+
+    .sh-user:hover, .sh-user[aria-expanded="true"] {
+        background: rgba(255,255,255,.22);
+    }
+
+.sh-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #c9efe2;
+    color: #0a3a2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.sh-dropdown {
+    border: 0;
+    border-radius: 14px;
+    padding: 8px;
+    min-width: 180px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+    .sh-dropdown .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-weight: 500;
+    }
+
+        .sh-dropdown .dropdown-item:hover {
+            background: #c9efe2;
+            color: #0a3a2c;
+        }
+
+/* ---------- Dashboard footer ---------- */
+.sh-dfoot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 28px;
+    background: linear-gradient(180deg, #0a3a2c 0%, #06241b 100%);
+    color: rgba(255,255,255,.7);
+    font-size: 13px;
+}
+
+    .sh-dfoot .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        color: #fff;
+    }
+
+        .sh-dfoot .brand i {
+            color: #c9efe2;
+        }
 
 /* --sh-nav-h: navbar ki height (dashboard.js khud set karta hai, 72px sirf fallback hai) */
 .sh-dash {
