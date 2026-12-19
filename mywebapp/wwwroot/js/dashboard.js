@@ -5,8 +5,17 @@
     /* ---------------------------------------------------------
        1) Sidebar: sections switch karna (Overview, Products ...)
     --------------------------------------------------------- */
+    // Navbar ki asli height CSS variable me daalo (sidebar isi ke neeche se shuru hota hai)
+    function setNavHeight() {
+        var nav = document.querySelector('.sh-navbar');
+        if (nav) document.documentElement.style.setProperty('--sh-nav-h', nav.offsetHeight + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
+    window.addEventListener('load', setNavHeight);
+
     var links = document.querySelectorAll('[data-section]');
-    var titles = { categories: 'Categories', orders: 'Orders', customers: 'Customers' };
+    var titles = { categories: 'Categories', orders: 'Orders', customers: 'Customers', revenue: 'Revenue' };
 
     function showSection(name) {
         var id = (name === 'overview' || name === 'products') ? name : 'soon';

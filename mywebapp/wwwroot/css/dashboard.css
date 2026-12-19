@@ -1,29 +1,39 @@
 ﻿/* ===== Dashboard / Admin panel (wwwroot/css/dashboard.css) ===== */
 
 /* Navbar aur footer ke beech poora page, sidebar left edge se chipka hua */
+/* Navbar upar fixed rehta hai (scroll par ghayab nahi hota), sidebar isi ke neeche se shuru hota hai */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+/* --sh-nav-h: navbar ki height (dashboard.js khud set karta hai, 72px sirf fallback hai) */
 .sh-dash {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr); /* left: sidebar, right: content */
-    align-items: stretch;
+    align-items: start;
     width: 100%;
-    min-height: calc(100vh - 76px);
+    min-height: calc(100vh - var(--sh-nav-h, 72px));
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Sidebar ----------
+   Fixed rehta hai: page scroll hone par sath scroll nahi hota,
+   navbar ke neeche se screen ke neeche tak poori height leta hai. */
 .sh-side {
     grid-column: 1;
     width: 260px;
+    position: sticky;
+    top: var(--sh-nav-h, 72px);
+    height: calc(100vh - var(--sh-nav-h, 72px));
+    overflow-y: auto; /* menu bohot ho to sidebar ke andar hi scroll */
     color: #fff;
     background: linear-gradient(180deg, #0f6b52 0%, #0a3a2c 55%, #06241b 100%);
     box-shadow: 4px 0 18px rgba(0,0,0,.12);
 }
 
 .sh-side-inner {
-    position: sticky;
-    top: 76px; /* navbar ki height */
     padding: 26px 16px;
-    max-height: calc(100vh - 76px);
-    overflow-y: auto;
 }
 
 .sh-side-title {
@@ -146,6 +156,10 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
     .sh-stat .ico {
@@ -159,21 +173,58 @@
         align-items: center;
         justify-content: center;
         font-size: 22px;
+        transition: transform .25s ease, background .25s ease, color .25s ease;
     }
 
-    .sh-stat small {
-        color: #6b7a75;
-        font-size: 13px;
-        display: block;
+    .sh-stat .go {
+        margin-left: auto;
+        font-size: 16px;
+        color: #0f6b52;
+        opacity: 0;
+        transform: translate(-6px, 6px);
+        transition: opacity .25s ease, transform .25s ease;
     }
 
-    .sh-stat h3 {
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
-        font-size: 26px;
-        margin: 2px 0 0;
-        color: #0a3a2c;
+/* Hover animation: card upar uthta hai, icon dark ho kar ghoomta hai, arrow aata hai */
+a.sh-stat:hover, a.sh-stat:focus-visible {
+    color: inherit;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(10,58,44,.18);
+}
+
+    a.sh-stat:hover .ico, a.sh-stat:focus-visible .ico {
+        background: #0a3a2c;
+        color: #c9efe2;
+        transform: scale(1.1) rotate(-6deg);
     }
+
+    a.sh-stat:hover .go, a.sh-stat:focus-visible .go {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+
+a.sh-stat:active {
+    transform: translateY(-2px);
+}
+
+a.sh-stat:focus-visible {
+    outline: 2px solid #22b58f;
+    outline-offset: 2px;
+}
+
+.sh-stat small {
+    color: #6b7a75;
+    font-size: 13px;
+    display: block;
+}
+
+.sh-stat h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    margin: 2px 0 0;
+    color: #0a3a2c;
+}
 
 /* ---------- Panels ---------- */
 .sh-grid {
@@ -472,6 +523,9 @@
     .sh-side {
         grid-column: 1;
         width: 100%;
+        position: static;
+        height: auto;
+        overflow: visible;
     }
 
     .sh-dash-main {
@@ -479,8 +533,6 @@
     }
 
     .sh-side-inner {
-        position: static;
-        max-height: none;
         display: flex;
         flex-wrap: wrap;
         gap: 6px;

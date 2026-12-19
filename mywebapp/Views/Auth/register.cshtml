@@ -77,18 +77,24 @@
 
                     <div class="mb-3">
                         <label for="Password">Password</label>
-                        <input type="password"
-                               id="Password"
-                               name="Password"
-                               asp-for="Password"
-                               class="form-control"
-                               placeholder="Create a password"
-                               required />
+                        <div class="sh-pass">
+                            <input type="password"
+                                   id="Password"
+                                   name="Password"
+                                   asp-for="Password"
+                                   class="form-control"
+                                   placeholder="Create a password"
+                                   required />
+                            <button type="button" class="sh-eye" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                        </div>
                     </div>
 
                     <div class="mb-2">
                         <label for="ConfirmPassword">Confirm password</label>
-                        <input type="password" id="ConfirmPassword" name="ConfirmPassword" class="form-control" placeholder="Re-enter your password" required />
+                        <div class="sh-pass">
+                            <input type="password" id="ConfirmPassword" name="ConfirmPassword" class="form-control" placeholder="Re-enter your password" required />
+                            <button type="button" class="sh-eye" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                        </div>
                     </div>
 
                     <input type="hidden" name="name" value="register" />
@@ -103,3 +109,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+}

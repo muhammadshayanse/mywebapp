@@ -34,22 +34,26 @@
             </div>
 
             <div class="sh-stats">
-                <div class="sh-stat">
+                <a href="#orders" data-section="orders" class="sh-stat">
                     <div class="ico"><i class="bi bi-bag"></i></div>
                     <div><small>Total Orders</small><h3>--</h3></div>
-                </div>
-                <div class="sh-stat">
+                    <i class="bi bi-arrow-up-right go"></i>
+                </a>
+                <a href="#products" data-section="products" class="sh-stat">
                     <div class="ico"><i class="bi bi-box-seam"></i></div>
                     <div><small>Products</small><h3 id="statProducts">0</h3></div>
-                </div>
-                <div class="sh-stat">
+                    <i class="bi bi-arrow-up-right go"></i>
+                </a>
+                <a href="#customers" data-section="customers" class="sh-stat">
                     <div class="ico"><i class="bi bi-people"></i></div>
                     <div><small>Customers</small><h3>--</h3></div>
-                </div>
-                <div class="sh-stat">
+                    <i class="bi bi-arrow-up-right go"></i>
+                </a>
+                <a href="#revenue" data-section="revenue" class="sh-stat">
                     <div class="ico"><i class="bi bi-graph-up-arrow"></i></div>
                     <div><small>Revenue</small><h3>--</h3></div>
-                </div>
+                    <i class="bi bi-arrow-up-right go"></i>
+                </a>
             </div>
 
             <div class="sh-grid">
@@ -190,5 +194,5 @@
 </div>
 
 @section Scripts {
-    <script src="/js/dashboard.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
 }

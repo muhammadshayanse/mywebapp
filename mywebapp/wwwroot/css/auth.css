@@ -136,6 +136,42 @@
             background: #f4f4f4;
         }
 
+/* ---------- Password eye button ---------- */
+.sh-pass {
+    position: relative;
+}
+
+    .sh-pass .form-control {
+        padding-right: 48px;
+    }
+
+.sh-eye {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #6b7a75;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .2s, background .2s;
+}
+
+    .sh-eye:hover {
+        color: #0a3a2c;
+        background: rgba(10,58,44,.08);
+    }
+
+    .sh-eye:focus-visible {
+        outline: 2px solid #22b58f;
+    }
+
 .sh-forgot {
     font-size: 12px;
     font-weight: 700;
