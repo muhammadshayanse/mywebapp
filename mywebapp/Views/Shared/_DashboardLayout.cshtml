@@ -45,6 +45,9 @@
     firstName = char.ToUpper(firstName[0]) + firstName.Substring(1);
 
     var initial = char.ToUpper(displayName[0]).ToString();
+
+    // Konsa controller khula hai (sidebar me us page ko "active" dikhane ke liye)
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -94,11 +97,13 @@
         <aside class="sh-side">
             <div class="sh-side-inner">
                 <div class="sh-side-title">Menu</div>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="overview" data-section="overview" class="active"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="overview" data-section="overview" class="@(currentController == "Dashboard" ? "active" : "")"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
                 <a asp-controller="Dashboard" asp-action="Index" asp-fragment="products" data-section="products"><i class="bi bi-box-seam"></i> Products</a>
                 <a asp-controller="Dashboard" asp-action="Index" asp-fragment="categories" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
                 <a asp-controller="Dashboard" asp-action="Index" asp-fragment="orders" data-section="orders"><i class="bi bi-bag"></i> Orders</a>
                 <a asp-controller="Dashboard" asp-action="Index" asp-fragment="customers" data-section="customers"><i class="bi bi-people"></i> Customers</a>
+                <a href="#revenue" data-section="revenue"><i class="bi bi-graph-up-arrow"></i><span>Revenue</span></a>
+                <a asp-controller="Users" asp-action="Index" asp-fragment="users" data-section="users"><i class="bi bi-person-gear"></i> Users</a>
             </div>
         </aside>
 
