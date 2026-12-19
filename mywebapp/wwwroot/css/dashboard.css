@@ -3,16 +3,6 @@
 /* Navbar aur footer ke beech poora page, sidebar left edge se chipka hua */
 /* ---------- Dashboard navbar ----------
    Upar fixed rehta hai (scroll par ghayab nahi hota), sidebar isi ke neeche se shuru hota hai */
-/* Navbar Brand - Remove Underline */
- .sh-nav-brand {
-    text-decoration: none;
-    color: #fff;
- }
-
- .sh-nav-brand:hover {
-   text-decoration: none;
-   color: #c9efe2;
- }
 .sh-dnav {
     position: sticky;
     top: 0;
@@ -24,6 +14,11 @@
     background: linear-gradient(90deg, #0a3a2c 0%, #0f6b52 100%);
     box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
 }
+
+    .sh-dnav .sh-nav-brand,
+    .sh-dnav .sh-nav-brand:hover {
+        text-decoration: none;
+    }
 
 .sh-user {
     display: flex;
@@ -53,6 +48,25 @@
     align-items: center;
     justify-content: center;
     font-weight: 700;
+}
+/* Naam bohot lamba ho to "Shoaib..." ban jata hai */
+.sh-user-name {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sh-dd-name {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #0a3a2c;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
 }
 
 .sh-dropdown {
@@ -130,6 +144,31 @@
 
 .sh-side-inner {
     padding: 26px 16px;
+}
+
+/* Sidebar ka apna patla scrollbar (sirf tab dikhta hai jab menu lamba ho) */
+.sh-side::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sh-side::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sh-side::-webkit-scrollbar-thumb {
+    background: rgba(201,239,226,.3);
+    border-radius: 10px;
+}
+
+    .sh-side::-webkit-scrollbar-thumb:hover {
+        background: rgba(201,239,226,.55);
+    }
+
+@supports not selector(::-webkit-scrollbar) {
+    .sh-side {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(201,239,226,.35) transparent;
+    }
 }
 
 .sh-side-title {

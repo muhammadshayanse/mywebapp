@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity; // Password Hashing ke liye
 using mywebapp.Data;
@@ -8,21 +7,29 @@ using mywebapp.Models;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection.Metadata.Ecma335;
 
+// NAYA: Session.SetString() ke liye ye using zaroori hai
+using Microsoft.AspNetCore.Http;
+
 namespace mywebapp.Controllers
 {
+    // AppDbContext constructor se aata hai (_context se database use hota hai)
     public class AuthController(AppDbContext _context) : Controller
     {
+        // Login page dikhata hai
         public IActionResult Login()
         {
+            // Register ke baad ka success message (agar ho) page ko bhej do
             ViewBag.SuccessMessage = TempData["Success Message"];
             return View();
         }
 
+        // Register page dikhata hai
         public IActionResult Register()
         {
             return View();
         }
 
+        // Register form submit hone par naya user database me banata hai
         public async Task<IActionResult> CreateUser(UserDto dto)
         {
             // Check all fields are filled
@@ -41,6 +48,7 @@ namespace mywebapp.Controllers
 
             if (existingUser == null)
             {
+                // Naya user object banao (password abhi nahi, pehle hash hoga)
                 var user = new Users
                 {
                     Email = dto.Email,
@@ -63,9 +71,11 @@ namespace mywebapp.Controllers
                 return View("Register");
             }
 
+            // Register ho gaya, ab Login page par bhej do
             return RedirectToAction("Login");
         }
 
+        // Login form submit hone par email aur password check karta hai
         [HttpPost]
         public async Task<IActionResult> LoginUser(UserDto dto)
         {
@@ -92,7 +102,16 @@ namespace mywebapp.Controllers
 
                 if (result != PasswordVerificationResult.Failed)
                 {
+                    // ================= NAYA: USER KA NAAM SESSION ME SAVE KARNA =================
+                    // Password sahi hone par database wale user ka Username session me rakh do.
+                    // "Username" is key ka naam hai; Dashboard ka layout (_DashboardLayout.cshtml)
+                    // isi key se naam utha kar navbar me dikhata hai.
+                    HttpContext.Session.SetString("Username", isUserExist.Username);
+                    // ============================================================================
+
                     TempData["Success Message"] = "Login Successful";
+
+                    // Login theek, ab Dashboard kholo
                     return RedirectToAction("Index", "Dashboard");
                 }
                 else

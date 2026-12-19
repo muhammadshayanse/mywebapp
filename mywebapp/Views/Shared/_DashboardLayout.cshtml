@@ -1,4 +1,52 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Http
+@{
+    // Login hue user ka naam: pehle login claims se, phir Session se.
+    // Agar aap naam kisi aur tarah save karte hain to sirf yahan badal dein.
+    // 1) Cookie login (User.Identity.Name)
+    string? fullName = User.Identity?.Name;
+
+    // 2) Claims me se
+    if (string.IsNullOrWhiteSpace(fullName))
+    {
+        fullName = User.FindFirst("username")?.Value
+                ?? User.FindFirst("UserName")?.Value
+                ?? User.FindFirst("name")?.Value
+                ?? User.FindFirst("Name")?.Value;
+    }
+
+    // 3) Session me se (key ka naam kuch bhi ho: Username, UserName, Name, FullName ...)
+    if (string.IsNullOrWhiteSpace(fullName))
+    {
+        try
+        {
+            var keys = Context.Session.Keys.ToList();
+            var ordered = keys.Where(k => k.Contains("name", StringComparison.OrdinalIgnoreCase))
+                              .Concat(keys.Where(k => k.Contains("user", StringComparison.OrdinalIgnoreCase)))
+                              .Distinct();
+
+            foreach (var key in ordered)
+            {
+                var v = Context.Session.GetString(key);
+                if (!string.IsNullOrWhiteSpace(v) && !v.Any(char.IsControl) && !v.All(char.IsDigit))
+                {
+                    fullName = v;
+                    break;
+                }
+            }
+        }
+        catch (InvalidOperationException) { /* Session configure nahi hai */ }
+    }
+
+    var displayName = string.IsNullOrWhiteSpace(fullName) ? "User" : fullName.Trim();
+
+    // Lamba naam ho (jaise "shoaib siddique") to sirf pehla naam dikhao: "Shoaib"
+    var parts = displayName.Split(new[] { ' ', '@' }, StringSplitOptions.RemoveEmptyEntries);
+    var firstName = parts.Length > 0 ? parts[0] : displayName;
+    firstName = char.ToUpper(firstName[0]) + firstName.Substring(1);
+
+    var initial = char.ToUpper(displayName[0]).ToString();
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -23,12 +71,14 @@
         </a>
 
         <div class="dropdown">
-            <button class="sh-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="sh-avatar">S</span>
-                <span class="d-none d-sm-inline">Shayan</span>
+            <button class="sh-user" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="@displayName">
+                <span class="sh-avatar">@initial</span>
+                <span class="sh-user-name d-none d-sm-inline-block">@firstName</span>
                 <i class="bi bi-chevron-down small"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end sh-dropdown">
+                <li><h6 class="dropdown-header sh-dd-name">@displayName</h6></li>
+                <li><hr class="dropdown-divider" /></li>
                 <li>
                     <a class="dropdown-item" asp-controller="Auth" asp-action="Login">
                         <i class="bi bi-box-arrow-right"></i> Sign out
