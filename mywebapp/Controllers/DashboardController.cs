@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 // AppDbContext database connection ke liye
 using mywebapp.Data;
+using mywebapp.Dto;
 
 
 namespace mywebapp.Controllers
@@ -38,6 +39,16 @@ namespace mywebapp.Controllers
 
         public async Task<IActionResult> Index()
         {
+
+            var list = await _context.Products.Select(p => new ProductDto
+            {
+                ProductId = p.ProductId,
+                ProductName = p.ProductName,
+                ProductDescription = p.ProductDescription,
+                ProductPrice = p.ProductPrice,
+                ProductVariation = p.ProductVariation
+            }).ToListAsync();
+
             ViewData["Title"] = "Dashboard";
 
             // Database se tamam users retrieve karo
