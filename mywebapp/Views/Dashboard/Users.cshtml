@@ -1,0 +1,391 @@
+﻿@* =========================================================
+   FILE: Views/Dashboard/Users.cshtml
+   Users ki list, search aur delete (HTML, CSS aur JS isi file mein).
+   ========================================================= *@
+@* Database se Users ki list receive karne ke liye *@
+@model List<mywebapp.Models.Users>
+
+@{
+    ViewBag.Title = "Users";
+    Layout = "_DashboardLayout";
+}
+
+@* ---------- Is page ki CSS ---------- *@
+<style>
+    /* ---------- Users page ---------- */
+    .sh-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .sh-search {
+        position: relative;
+        flex: 1 1 280px;
+        max-width: 380px;
+    }
+
+        .sh-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8aa39b;
+            pointer-events: none;
+        }
+
+        .sh-search input {
+            width: 100%;
+            height: 46px;
+            border: 0;
+            border-radius: 14px;
+            background: #f4f9f7;
+            padding: 0 16px 0 42px;
+            font-size: 14px;
+            outline: none;
+            transition: box-shadow .2s, background .2s;
+        }
+
+            .sh-search input:focus {
+                background: #fff;
+                box-shadow: 0 0 0 2px rgba(34,181,143,.4);
+            }
+
+    .sh-count-pill {
+        background: #c9efe2;
+        color: #0a3a2c;
+        border-radius: 20px;
+        padding: 7px 16px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .sh-user-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .sh-user-avatar {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #22b58f, #0a3a2c);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+    }
+</style>
+
+@* =========================================================
+   7. USERS SECTION
+   Registered users database se display karne ke liye.
+   Data DashboardController ke Users() action se aata hai.
+   ========================================================= *@
+<section class="sh-section" id="sec-users">
+
+    <div class="sh-page-head">
+        <div>
+            <h1>Users</h1>
+            <p>All registered users. You can delete a user from here.</p>
+        </div>
+    </div>
+
+    @* User delete hone par success message *@
+    @if (TempData["Message"] is string okMsg)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @okMsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @* User delete na hone par error message *@
+    @if (TempData["Error"] is string errMsg)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errMsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="sh-panel">
+
+        @* Agar database mein users nahi hain *@
+        @if (Model == null || !Model.Any())
+        {
+            <div class="sh-empty">
+                <i class="bi bi-people"></i>
+                No users found.
+            </div>
+        }
+        else
+        {
+            @* Users search aur total count *@
+            <div class="sh-toolbar">
+                <div class="sh-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="userSearch"
+                           placeholder="Search by name or email"
+                           autocomplete="off" />
+                </div>
+
+                <span class="sh-count-pill">
+                    <span id="userCount">@Model.Count</span> users
+                </span>
+            </div>
+
+            @* Database se users ki list table mein display karna *@
+            <div class="table-responsive">
+                <table class="sh-data-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @* Serial number ke liye for loop use kiya gaya hai *@
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var u = Model[i];
+                            var uname = u.Username ?? "";
+                            var email = u.Email ?? "";
+
+                            @* Search ke liye username aur email data-search mein store *@
+                            <tr data-search="@((uname + " " + email).ToLower())">
+
+                                @* Serial number: 1, 2, 3, 4... *@
+                                <td>@(i + 1)</td>
+
+                                @* User ka naam aur avatar *@
+                                <td>
+                                    <div class="sh-user-cell">
+                                        <span class="sh-user-avatar">
+                                            @(uname.Length > 0 ? uname.Substring(0, 1).ToUpper() : "?")
+                                        </span>
+                                        <strong>@uname</strong>
+                                    </div>
+                                </td>
+
+                                @* User email *@
+                                <td>@email</td>
+
+                                @* User delete button *@
+                                <td class="text-end text-nowrap">
+                                    <button type="button"
+                                            class="sh-icon-btn delete js-del-user"
+                                            title="Delete user"
+                                            data-id="@u.Id"
+                                            data-name="@uname">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @* Search mein koi matching user na mile *@
+            <div class="sh-empty d-none" id="noMatch">
+                <i class="bi bi-search"></i>
+                No users match your search.
+            </div>
+        }
+
+    </div>
+</section>
+
+
+@* =========================================================
+   11. DELETE USER MODAL
+   User delete karne se pehle confirmation.
+   Form DashboardController ke Delete() action ko POST bhejta hai.
+   ========================================================= *@
+<div class="modal fade sh-modal" id="deleteUserModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+
+            @* User delete request: DashboardController/Delete *@
+            <form method="post" action="/Dashboard/Delete">
+
+                @* CSRF security token *@
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body text-center pt-4">
+                    <div style="font-size:42px;color:#c0392b;">
+                        <i class="bi bi-person-x"></i>
+                    </div>
+
+                    <h5 class="modal-title mt-2">Delete user?</h5>
+
+                    @* JavaScript selected user ka naam yahan show karega *@
+                    <p class="text-muted mt-2 mb-0">
+                        "<span id="delUserName"></span>" will be removed permanently.
+                    </p>
+
+                    @* Selected user ki database ID controller ko send hogi *@
+                    <input type="hidden" name="id" id="delUserId" />
+                </div>
+
+                @* Delete confirm aur cancel buttons *@
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn sh-btn-danger">Delete</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@* ---------- Is page ki JavaScript ---------- *@
+@section Scripts {
+    <script>
+        /* =========================================================
+           USERS MANAGEMENT
+           Users Search aur Delete Confirmation
+        ========================================================= */
+
+        (function () {
+            'use strict';
+
+
+            /* ---------------------------------------------------------
+               1. Delete User Modal
+
+               Users section mein delete button click hone par
+               confirmation popup show karta hai.
+            --------------------------------------------------------- */
+
+            var modalEl = document.getElementById('deleteUserModal');
+
+            // Agar Users modal page par nahi hai to code stop karo
+            if (!modalEl) return;
+
+            // Bootstrap delete user modal initialize karo
+            var deleteModal = new bootstrap.Modal(modalEl);
+
+
+            /* ---------------------------------------------------------
+               2. Delete User Button
+
+               Delete button click hone par:
+               - User ID hidden input mein save hoti hai
+               - User name confirmation popup mein show hota hai
+               - Delete modal open hota hai
+
+               Actual deletion backend DashboardController karega.
+            --------------------------------------------------------- */
+
+            document.querySelectorAll('.js-del-user').forEach(function (btn) {
+
+                btn.addEventListener('click', function () {
+
+                    // Selected user ki ID hidden input mein set karo
+                    document.getElementById('delUserId').value = btn.dataset.id;
+
+                    // Confirmation modal mein user name show karo
+                    document.getElementById('delUserName').textContent = btn.dataset.name;
+
+                    // Delete confirmation popup open karo
+                    deleteModal.show();
+
+                });
+
+            });
+
+
+            /* ---------------------------------------------------------
+               3. User Search
+
+               User name ya email type karne par table ki rows filter
+               hoti hain.
+            --------------------------------------------------------- */
+
+            var search = document.getElementById('userSearch');
+
+            // Agar search input available nahi hai to code stop karo
+            if (!search) return;
+
+
+            // Users table ki tamam rows select karo
+            var rows = document.querySelectorAll('#usersTable tbody tr');
+
+            // Users count ka element
+            var count = document.getElementById('userCount');
+
+            // No match message
+            var noMatch = document.getElementById('noMatch');
+
+            // Users table ka wrapper
+            var tableWrap = document.querySelector('#usersTable').closest('.table-responsive');
+
+
+            /* ---------------------------------------------------------
+               4. Search Input Event
+
+               Har key press par:
+               - Search text lowercase hota hai
+               - Har user ka name/email check hota hai
+               - Matching rows show hoti hain
+               - Non-matching rows hide hoti hain
+               - Total visible users count update hota hai
+            --------------------------------------------------------- */
+
+            search.addEventListener('input', function () {
+
+                // Search text trim aur lowercase karo
+                var q = search.value.trim().toLowerCase();
+
+                // Visible users count
+                var visible = 0;
+
+
+                // Har user row ko check karo
+                rows.forEach(function (r) {
+
+                    // User ke name aur email mein search karo
+                    var match = r.dataset.search.indexOf(q) !== -1;
+
+                    // Match hone par row show karo, warna hide karo
+                    r.style.display = match ? '' : 'none';
+
+                    // Matching user ka count increase karo
+                    if (match) {
+                        visible++;
+                    }
+
+                });
+
+
+                // Visible users ka count update karo
+                count.textContent = visible;
+
+                // Agar koi user match nahi hota to message show karo
+                noMatch.classList.toggle('d-none', visible !== 0);
+
+                // Agar koi result nahi hai to table hide karo
+                tableWrap.classList.toggle('d-none', visible === 0);
+
+            });
+
+        })();
+    </script>
+}

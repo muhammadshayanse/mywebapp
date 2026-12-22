@@ -1,11 +1,7 @@
 ﻿@* =========================================================
-   1. MODEL
-   Database se Users ki list receive karne ke liye.
+   FILE: Views/Dashboard/Index.cshtml
+   Sirf Overview. CSS: dashboard.css, JS: dashboard.js
    ========================================================= *@
-@* @model List<mywebapp.Dto.ProductDto> *@
-@model List<mywebapp.Models.Users>
-
-
 @{
     ViewBag.Title = "Dashboard";
     Layout = "_DashboardLayout";
@@ -15,7 +11,7 @@
    2. OVERVIEW SECTION
    Dashboard ka main page: statistics aur recent activity.
    ========================================================= *@
-<section class="sh-section active" id="sec-overview">
+<section class="sh-section" id="sec-overview">
 
     <div class="sh-banner">
         <div>
@@ -23,34 +19,34 @@
             <p>Here's what's happening with Shayan today.</p>
         </div>
 
-        @* Products section open karne ka link *@
-        <a href="#products" data-section="products" class="btn sh-btn-solid">
+        @* Products page kholne ka link *@
+        <a asp-controller="Dashboard" asp-action="Products" class="btn sh-btn-solid">
             Add product <i class="bi bi-arrow-up-right"></i>
         </a>
     </div>
 
-    @* Dashboard statistics *@
+    @* Dashboard statistics (-- ki jagah baad mein database ka data aayega) *@
     <div class="sh-stats">
 
-        <a href="#orders" data-section="orders" class="sh-stat">
+        <a asp-controller="Dashboard" asp-action="Orders" class="sh-stat">
             <div class="ico"><i class="bi bi-bag"></i></div>
             <div><small>Total Orders</small><h3>--</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
-        <a href="#products" data-section="products" class="sh-stat">
+        <a asp-controller="Dashboard" asp-action="Products" class="sh-stat">
             <div class="ico"><i class="bi bi-box-seam"></i></div>
-            <div><small>Products</small><h3 id="statProducts">0</h3></div>
+            <div><small>Products</small><h3>--</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
-        <a href="#customers" data-section="customers" class="sh-stat">
+        <a asp-controller="Dashboard" asp-action="Customers" class="sh-stat">
             <div class="ico"><i class="bi bi-people"></i></div>
             <div><small>Customers</small><h3>--</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
-        <a href="#revenue" data-section="revenue" class="sh-stat">
+        <a asp-controller="Dashboard" asp-action="Revenue" class="sh-stat">
             <div class="ico"><i class="bi bi-graph-up-arrow"></i></div>
             <div><small>Revenue</small><h3>--</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
@@ -78,429 +74,3 @@
 
     </div>
 </section>
-
-
-@* =========================================================
-   3. PRODUCTS SECTION
-   Products display karne aur Add Product form open karne ke liye.
-   Product data abhi dashboard.js mein frontend par manage hota hai.
-   ========================================================= *@
-<section class="sh-section" id="sec-products">
-
-    <div class="sh-page-head">
-        <div>
-            <h1>Products</h1>
-            <p>Add, update and delete your products.</p>
-        </div>
-
-        @* Add Product modal open karne ka button *@
-        <button type="button" class="btn sh-btn-dark" id="btnAdd">
-            <i class="bi bi-plus-lg"></i> Add product
-        </button>
-    </div>
-
-    <div class="sh-panel">
-
-        @* Jab products available na hon to ye message show hoga *@
-        <div class="sh-empty" id="emptyState">
-            <i class="bi bi-box-seam"></i>
-            No products yet. Click <strong>Add product</strong> to create your first one.
-        </div>
-
-        @* Products ki table: JavaScript ismein rows add karega *@
-        <div class="table-responsive" id="tableWrap" style="display:none;">
-            <table class="sh-data-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Product name</th>
-                        <th>Description</th>
-                        <th>Price</th>
-                        <th>Variations</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="productRows"></tbody>
-            </table>
-        </div>
-
-    </div>
-</section>
-
-
-@* =========================================================
-   4. CATEGORIES SECTION
-   Product categories manage karne ke liye.
-   ========================================================= *@
-<section class="sh-section" id="sec-categories">
-
-    <div class="sh-page-head">
-        <div>
-            <h1>Categories</h1>
-            <p>Manage your product categories.</p>
-        </div>
-    </div>
-
-    <div class="sh-panel">
-        <div class="sh-empty">
-            <i class="bi bi-hourglass-split"></i>
-            Categories will be added next.
-        </div>
-    </div>
-</section>
-
-
-@* =========================================================
-   5. ORDERS SECTION
-   Customer orders manage karne ke liye.
-   ========================================================= *@
-<section class="sh-section" id="sec-orders">
-
-    <div class="sh-page-head">
-        <div>
-            <h1>Orders</h1>
-            <p>Manage customer orders.</p>
-        </div>
-    </div>
-
-    <div class="sh-panel">
-        <div class="sh-empty">
-            <i class="bi bi-hourglass-split"></i>
-            Orders will be added next.
-        </div>
-    </div>
-</section>
-
-
-@* =========================================================
-   6. CUSTOMERS SECTION
-   Customers ki information display karne ke liye.
-   ========================================================= *@
-<section class="sh-section" id="sec-customers">
-
-    <div class="sh-page-head">
-        <div>
-            <h1>Customers</h1>
-            <p>View your customers.</p>
-        </div>
-    </div>
-
-    <div class="sh-panel">
-        <div class="sh-empty">
-            <i class="bi bi-hourglass-split"></i>
-            Customers will be added next.
-        </div>
-    </div>
-</section>
-
-
-@* =========================================================
-   7. USERS SECTION
-   Registered users database se display karne ke liye.
-   Data DashboardController ke Index() action se aata hai.
-   ========================================================= *@
-<section class="sh-section" id="sec-users">
-
-    <div class="sh-page-head">
-        <div>
-            <h1>Users</h1>
-            <p>All registered users. You can delete a user from here.</p>
-        </div>
-    </div>
-
-    @* User delete hone par success message *@
-    @if (TempData["Message"] is string okMsg)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @okMsg
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
-    @* User delete na hone par error message *@
-    @if (TempData["Error"] is string errMsg)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @errMsg
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
-    <div class="sh-panel">
-
-        @* Agar database mein users nahi hain *@
-        @if (Model == null || !Model.Any())
-        {
-            <div class="sh-empty">
-                <i class="bi bi-people"></i>
-                No users found.
-            </div>
-        }
-        else
-        {
-            @* Users search aur total count *@
-            <div class="sh-toolbar">
-                <div class="sh-search">
-                    <i class="bi bi-search"></i>
-                    <input type="text"
-                           id="userSearch"
-                           placeholder="Search by name or email"
-                           autocomplete="off" />
-                </div>
-
-                <span class="sh-count-pill">
-                    <span id="userCount">@Model.Count</span> users
-                </span>
-            </div>
-
-            @* Database se users ki list table mein display karna *@
-            <div class="table-responsive">
-                <table class="sh-data-table" id="usersTable">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>User</th>
-                            <th>Email</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @* Serial number ke liye for loop use kiya gaya hai *@
-                        @for (int i = 0; i < Model.Count; i++)
-                        {
-                            var u = Model[i];
-                            var uname = u.Username ?? "";
-                            var email = u.Email ?? "";
-
-                            @* Search ke liye username aur email data-search mein store *@
-                            <tr data-search="@((uname + " " + email).ToLower())">
-
-                                @* Serial number: 1, 2, 3, 4... *@
-                                <td>@(i + 1)</td>
-
-                                @* User ka naam aur avatar *@
-                                <td>
-                                    <div class="sh-user-cell">
-                                        <span class="sh-user-avatar">
-                                            @(uname.Length > 0 ? uname.Substring(0, 1).ToUpper() : "?")
-                                        </span>
-                                        <strong>@uname</strong>
-                                    </div>
-                                </td>
-
-                                @* User email *@
-                                <td>@email</td>
-
-                                @* User delete button *@
-                                <td class="text-end text-nowrap">
-                                    <button type="button"
-                                            class="sh-icon-btn delete js-del-user"
-                                            title="Delete user"
-                                            data-id="@u.Id"
-                                            data-name="@uname">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </td>
-
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-
-            @* Search mein koi matching user na mile *@
-            <div class="sh-empty d-none" id="noMatch">
-                <i class="bi bi-search"></i>
-                No users match your search.
-            </div>
-        }
-
-    </div>
-</section>
-
-
-@* =========================================================
-   8. COMING SOON SECTION
-   Un sections ke liye jo abhi develop nahi hue.
-   ========================================================= *@
-<section class="sh-section" id="sec-soon">
-
-    <div class="sh-page-head">
-        <div>
-            <h1 id="soonTitle">Coming soon</h1>
-            <p>This section will be added next.</p>
-        </div>
-    </div>
-
-    <div class="sh-panel">
-        <div class="sh-empty">
-            <i class="bi bi-hourglass-split"></i>
-            Nothing here yet.
-        </div>
-    </div>
-</section>
-
-
-@* =========================================================
-   9. ADD / EDIT PRODUCT MODAL
-   dashboard.js is modal ko open, edit aur save karta hai.
-   ========================================================= *@
-<div class="modal fade sh-modal" id="productModal" tabindex="-1" aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-
-            @* Product add/update form: JavaScript submit handle karta hai *@
-            <form id="productForm">
-
-                <div class="modal-header border-0">
-                    <h5 class="modal-title" id="productModalTitle">Add product</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    @* Product ki ID: 0 ka matlab new product *@
-                    <input type="hidden" id="pId" value="0" />
-
-                    <div class="row g-3">
-
-                        @* Product name *@
-                        <div class="col-md-8">
-                            <label for="pName">Product name</label>
-                            <input type="text" id="pName" class="form-control"
-                                   placeholder="Enter product name" required />
-                        </div>
-
-                        @* Product price *@
-                        <div class="col-md-4">
-                            <label for="pPrice">Price (Rs)</label>
-                            <input type="number" id="pPrice" class="form-control"
-                                   step="0.01" min="0" placeholder="0.00" required />
-                        </div>
-
-                        @* Product description *@
-                        <div class="col-12">
-                            <label for="pDescription">Description</label>
-                            <textarea id="pDescription" class="form-control"
-                                      rows="3" placeholder="Write a short description"></textarea>
-                        </div>
-
-                        @* Product variations add karne ka area *@
-                        <div class="col-12">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <label class="mb-0">Product variations</label>
-
-                                <button type="button" class="sh-link-btn" id="btnAddVariation">
-                                    <i class="bi bi-plus-circle"></i> Add variation
-                                </button>
-                            </div>
-
-                            @* JavaScript yahan variation rows add karega *@
-                            <div id="variationRows"></div>
-
-                            <small class="text-muted">
-                                Example: "Size - Large" with extra price 200. Leave extra price empty if there is none.
-                            </small>
-                        </div>
-
-                    </div>
-                </div>
-
-                @* Form cancel aur save buttons *@
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn sh-btn-dark">Save product</button>
-                </div>
-
-            </form>
-        </div>
-    </div>
-</div>
-
-
-@* =========================================================
-   10. DELETE PRODUCT MODAL
-   Product delete karne se pehle confirmation show karta hai.
-   ========================================================= *@
-<div class="modal fade sh-modal" id="deleteModal" tabindex="-1" aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content">
-
-            <div class="modal-body text-center pt-4">
-                <div style="font-size:42px;color:#c0392b;">
-                    <i class="bi bi-trash3"></i>
-                </div>
-
-                <h5 class="modal-title mt-2">Delete product?</h5>
-
-                <p class="text-muted mt-2 mb-0">
-                    "<span id="delName"></span>" will be removed.
-                </p>
-            </div>
-
-            @* Product delete confirm aur cancel buttons *@
-            <div class="modal-footer border-0 justify-content-center">
-                <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn sh-btn-danger" id="btnConfirmDelete">Delete</button>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-@* =========================================================
-   11. DELETE USER MODAL
-   User delete karne se pehle confirmation.
-   Form DashboardController ke Delete() action ko POST bhejta hai.
-   ========================================================= *@
-<div class="modal fade sh-modal" id="deleteUserModal" tabindex="-1" aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content">
-
-            @* User delete request: DashboardController/Delete *@
-            <form method="post" action="/Dashboard/Delete">
-
-                @* CSRF security token *@
-                @Html.AntiForgeryToken()
-
-                <div class="modal-body text-center pt-4">
-                    <div style="font-size:42px;color:#c0392b;">
-                        <i class="bi bi-person-x"></i>
-                    </div>
-
-                    <h5 class="modal-title mt-2">Delete user?</h5>
-
-                    @* JavaScript selected user ka naam yahan show karega *@
-                    <p class="text-muted mt-2 mb-0">
-                        "<span id="delUserName"></span>" will be removed permanently.
-                    </p>
-
-                    @* Selected user ki database ID controller ko send hogi *@
-                    <input type="hidden" name="id" id="delUserId" />
-                </div>
-
-                @* Delete confirm aur cancel buttons *@
-                <div class="modal-footer border-0 justify-content-center">
-                    <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn sh-btn-danger">Delete</button>
-                </div>
-
-            </form>
-        </div>
-    </div>
-</div>
-
-
-@* =========================================================
-   12. JAVASCRIPT FILE
-   dashboard.js sidebar, products aur users ke frontend
-   interactions handle karta hai.
-   ========================================================= *@
-@section Scripts {
-    <script src="~/js/dashboard.js" asp-append-version="true"></script>
-}

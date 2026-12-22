@@ -1,6 +1,7 @@
-﻿
-// =====================================================
-// 1. NAMESPACES
+﻿// =====================================================
+// FILE: Controllers/DashboardController.cs
+// Dashboard ke tamam pages isi ek controller se khulte hain.
+// Har page ka apna section hai.
 // =====================================================
 
 // MVC Controller aur IActionResult ke liye
@@ -19,9 +20,8 @@ namespace mywebapp.Controllers
     public class DashboardController : Controller
     {
         // =====================================================
-        // 2. DATABASE CONNECTION
-        // Dashboard aur Users dono ke database operations
-        // isi context ke through honge.
+        // DATABASE CONNECTION
+        // Tamam sections isi context se database use karte hain.
         // =====================================================
 
         private readonly AppDbContext _context;
@@ -33,13 +33,24 @@ namespace mywebapp.Controllers
 
 
         // =====================================================
-        // 3. DASHBOARD SECTION
-        // Dashboard ka main page open karne ke liye.
+        // 1. OVERVIEW SECTION
+        // URL: /Dashboard/Index     View: Index.cshtml
         // =====================================================
 
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
+            return View();
+        }
 
+
+        // =====================================================
+        // 2. PRODUCTS SECTION
+        // URL: /Dashboard/Products  View: Products.cshtml
+        // =====================================================
+
+        public async Task<IActionResult> Products()
+        {
+            // Database se tamam products retrieve karo
             var list = await _context.Products.Select(p => new ProductDto
             {
                 ProductId = p.ProductId,
@@ -49,21 +60,71 @@ namespace mywebapp.Controllers
                 ProductVariation = p.ProductVariation
             }).ToListAsync();
 
-            ViewData["Title"] = "Dashboard";
-
-            // Database se tamam users retrieve karo
-            var users = await _context.Users.ToListAsync();
-
-            // Users ka data Dashboard/Index.cshtml ko bhejo
-            return View(users);
+            // Products ka data Products.cshtml ko bhejo
+            return View(list);
         }
 
 
         // =====================================================
-        // 4. USERS SECTION
-        // Registered users ko database se delete karne ke liye.
+        // 3. CATEGORIES SECTION
+        // URL: /Dashboard/Categories  View: Categories.cshtml
         // =====================================================
 
+        public IActionResult Categories()
+        {
+            return View();
+        }
+
+
+        // =====================================================
+        // 4. ORDERS SECTION
+        // URL: /Dashboard/Orders      View: Orders.cshtml
+        // =====================================================
+
+        public IActionResult Orders()
+        {
+            return View();
+        }
+
+
+        // =====================================================
+        // 5. CUSTOMERS SECTION
+        // URL: /Dashboard/Customers   View: Customers.cshtml
+        // =====================================================
+
+        public IActionResult Customers()
+        {
+            return View();
+        }
+
+
+        // =====================================================
+        // 6. REVENUE SECTION
+        // URL: /Dashboard/Revenue     View: Revenue.cshtml
+        // =====================================================
+
+        public IActionResult Revenue()
+        {
+            return View();
+        }
+
+
+        // =====================================================
+        // 7. USERS SECTION
+        // URL: /Dashboard/Users       View: Users.cshtml
+        // =====================================================
+
+        // Registered users ki list dikhane ke liye
+        public async Task<IActionResult> Users()
+        {
+            // Database se tamam users retrieve karo
+            var users = await _context.Users.ToListAsync();
+
+            // Users ka data Users.cshtml ko bhejo
+            return View(users);
+        }
+
+        // User ko database se delete karne ke liye
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -76,7 +137,7 @@ namespace mywebapp.Controllers
             {
                 TempData["Error"] = "User not found.";
 
-                return Redirect("/Dashboard/Index#users");
+                return RedirectToAction(nameof(Users));
             }
 
             // Selected user ko delete karo
@@ -88,9 +149,8 @@ namespace mywebapp.Controllers
             // Successful deletion message
             TempData["Message"] = "User deleted successfully.";
 
-            // Users section par wapas jao
-            return Redirect("/Dashboard/Index#users");
+            // Users page par wapas jao
+            return RedirectToAction(nameof(Users));
         }
-
     }
 }

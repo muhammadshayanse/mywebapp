@@ -1,4 +1,8 @@
-﻿@using Microsoft.AspNetCore.Http
+﻿@* =========================================================
+   FILE: Views/Shared/_DashboardLayout.cshtml
+   Har dashboard page ka common hissa: navbar, sidebar, footer.
+   ========================================================= *@
+@using Microsoft.AspNetCore.Http
 @{
     // Login hue user ka naam: pehle login claims se, phir Session se.
     // Agar aap naam kisi aur tarah save karte hain to sirf yahan badal dein.
@@ -46,8 +50,12 @@
 
     var initial = char.ToUpper(displayName[0]).ToString();
 
-    // Konsa controller khula hai (sidebar me us page ko "active" dikhane ke liye)
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    // Konsa page (action) khula hai, sidebar mein usay "active" dikhane ke liye
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    // Agar page khula hua hai to "active" class wapas karta hai
+    string Active(string action) =>
+        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase) ? "active" : "";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -65,7 +73,7 @@
     <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/mywebapp.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="sh-dash-body">
 
     <!-- ================= Dashboard navbar ================= -->
     <header class="sh-dnav">
@@ -97,31 +105,44 @@
         <aside class="sh-side">
             <div class="sh-side-inner">
                 <div class="sh-side-title">Menu</div>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="overview" data-section="overview" class="@(currentController == "Dashboard" ? "active" : "")"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="products" data-section="products"><i class="bi bi-box-seam"></i> Products</a>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="categories" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="orders" data-section="orders"><i class="bi bi-bag"></i> Orders</a>
-                <a asp-controller="Dashboard" asp-action="Index" asp-fragment="customers" data-section="customers"><i class="bi bi-people"></i> Customers</a>
-                <a href="#revenue" data-section="revenue"><i class="bi bi-graph-up-arrow"></i><span>Revenue</span></a>
-                <a asp-controller="Users" asp-action="Index" asp-fragment="users" data-section="users"><i class="bi bi-person-gear"></i> Users</a>
+
+                @* Har link apna alag page kholta hai *@
+                <a asp-controller="Dashboard" asp-action="Index" class="@Active("Index")"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+                <a asp-controller="Dashboard" asp-action="Products" class="@Active("Products")"><i class="bi bi-box-seam"></i> Products</a>
+                <a asp-controller="Dashboard" asp-action="Categories" class="@Active("Categories")"><i class="bi bi-tags"></i> Categories</a>
+                <a asp-controller="Dashboard" asp-action="Orders" class="@Active("Orders")"><i class="bi bi-bag"></i> Orders</a>
+                <a asp-controller="Dashboard" asp-action="Customers" class="@Active("Customers")"><i class="bi bi-people"></i> Customers</a>
+
+                <a asp-controller="Dashboard" asp-action="Revenue" class="@Active("Revenue")"><i class="bi bi-graph-up-arrow"></i> Revenue</a>
+                <a asp-controller="Dashboard" asp-action="Users" class="@Active("Users")"><i class="bi bi-person-gear"></i> Users</a>
             </div>
         </aside>
 
-        <main class="sh-dash-main" role="main">
-            @RenderBody()
-        </main>
+        @* Right side: sirf ye hissa scroll hota hai *@
+        <div class="sh-dash-scroll">
+
+            <main class="sh-dash-main" role="main">
+                @RenderBody()
+            </main>
+
+            <!-- ================= Dashboard footer ================= -->
+            <footer class="sh-dfoot">
+                <div class="brand"><i class="bi bi-bag-heart-fill"></i> Shayan</div>
+                <div>&copy; @DateTime.Now.Year Shayan. All rights reserved.</div>
+            </footer>
+
+        </div>
 
     </div>
-
-    <!-- ================= Dashboard footer ================= -->
-    <footer class="sh-dfoot">
-        <div class="brand"><i class="bi bi-bag-heart-fill"></i> Shayan</div>
-        <div>&copy; @DateTime.Now.Year Shayan. All rights reserved.</div>
-    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @* Layout aur Overview ki JS *@
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+
+    @* Har page ki apni script yahan aati hai *@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

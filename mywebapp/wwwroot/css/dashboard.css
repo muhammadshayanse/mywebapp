@@ -1,8 +1,28 @@
-﻿/* ===== Dashboard / Admin panel (wwwroot/css/dashboard.css) ===== */
+﻿/* =========================================================
+   FILE: wwwroot/css/dashboard.css
 
-/* Navbar aur footer ke beech poora page, sidebar left edge se chipka hua */
+   PART 1: LAYOUT   - navbar, footer, sidebar, content area
+   PART 2: OVERVIEW - banner, stat cards, chart panels
+   PART 3: SHARED   - jo style ek se zyada pages use karte hain
+   PART 4: RESPONSIVE
+
+   Sirf ek page wali CSS usi page ke <style> mein hai.
+========================================================= */
+
+/* ---------- Page frame ----------
+   Page khud scroll nahi karta: navbar upar, neeche sidebar aur
+   main area ka apna apna scroll. */
+body.sh-dash-body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+}
+
 /* ---------- Dashboard navbar ----------
-   Upar fixed rehta hai (scroll par ghayab nahi hota), sidebar isi ke neeche se shuru hota hai */
+   Hamesha upar rehta hai */
 .sh-dnav {
     position: sticky;
     top: 0;
@@ -93,7 +113,7 @@
 
 /* ---------- Dashboard footer ---------- */
 .sh-dfoot {
-    margin-top: auto;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -118,25 +138,20 @@
             color: #c9efe2;
         }
 
-/* --sh-nav-h: navbar ki height (dashboard.js khud set karta hai, 72px sirf fallback hai) */
+/* Navbar ke neeche ki bachi hui height: left sidebar, right content */
 .sh-dash {
+    flex: 1;
+    min-height: 0; /* is ke bagair andar ka scroll kaam nahi karta */
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr); /* left: sidebar, right: content */
-    align-items: start;
-    width: 100%;
-    min-height: calc(100vh - var(--sh-nav-h, 72px));
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
 }
 
 /* ---------- Sidebar ----------
-   Fixed rehta hai: page scroll hone par sath scroll nahi hota,
-   navbar ke neeche se screen ke neeche tak poori height leta hai. */
+   Apni jagah rehta hai, menu lamba ho to sirf sidebar scroll hota hai */
 .sh-side {
-    grid-column: 1;
-    width: 260px;
-    position: sticky;
-    top: var(--sh-nav-h, 72px);
-    height: calc(100vh - var(--sh-nav-h, 72px));
-    overflow-y: auto; /* menu bohot ho to sidebar ke andar hi scroll */
+    overflow-y: auto;
+    overscroll-behavior: contain; /* scroll khatam hone par doosra hissa na hile */
     color: #fff;
     background: linear-gradient(180deg, #0f6b52 0%, #0a3a2c 55%, #06241b 100%);
     box-shadow: 4px 0 18px rgba(0,0,0,.12);
@@ -219,21 +234,24 @@
             color: #c9efe2;
         }
 
-/* ---------- Main + sections ---------- */
-.sh-dash-main {
-    grid-column: 2;
+/* ---------- Main content area ---------- */
+.sh-dash-scroll {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    overflow-y: auto; /* sirf main area scroll hota hai */
+    overscroll-behavior: contain;
+}
+
+.sh-dash-main {
+    flex: 1 0 auto; /* content kam ho to bhi footer neeche rahe */
     padding: 24px 28px 32px;
 }
 
+/* Har page khulte waqt halka sa fade-in */
 .sh-section {
-    display: none;
+    animation: shFade .25s ease;
 }
-
-    .sh-section.active {
-        display: block;
-        animation: shFade .25s ease;
-    }
 
 @keyframes shFade {
     from {
@@ -246,6 +264,11 @@
         transform: none;
     }
 }
+
+
+/* =========================================================
+   PART 2: OVERVIEW (Views/Dashboard/Index.cshtml)
+========================================================= */
 
 .sh-banner {
     border-radius: 22px;
@@ -408,6 +431,11 @@ a.sh-stat:focus-visible {
         color: #22b58f;
     }
 
+
+/* =========================================================
+   PART 3: SHARED (Products, Users, Categories, Orders, Customers)
+========================================================= */
+
 /* ---------- Page header ---------- */
 .sh-page-head {
     display: flex;
@@ -504,21 +532,14 @@ a.sh-stat:focus-visible {
             border-radius: 0 12px 12px 0;
         }
 
-    .sh-data-table .sh-desc {
-        max-width: 280px;
-        color: #55645f;
+    /* Table ki row par hover */
+    .sh-data-table tbody tr td {
+        transition: background .2s;
     }
 
-.sh-badge {
-    display: inline-block;
-    background: #c9efe2;
-    color: #0a3a2c;
-    border-radius: 20px;
-    padding: 3px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    margin: 2px 4px 2px 0;
-}
+    .sh-data-table tbody tr:hover td {
+        background: #e9f6f1;
+    }
 
 .sh-icon-btn {
     width: 36px;
@@ -536,15 +557,6 @@ a.sh-stat:focus-visible {
     .sh-icon-btn:hover {
         transform: translateY(-1px);
     }
-
-    .sh-icon-btn.edit {
-        background: #c9efe2;
-        color: #0a3a2c;
-    }
-
-        .sh-icon-btn.edit:hover {
-            background: #b2e5d3;
-        }
 
     .sh-icon-btn.delete {
         background: #fde8e8;
@@ -568,7 +580,7 @@ a.sh-stat:focus-visible {
         margin-bottom: 10px;
     }
 
-/* ---------- Modal form ---------- */
+/* ---------- Modal box (Products aur Users ke popups) ---------- */
 .sh-modal .modal-content {
     border: 0;
     border-radius: 22px;
@@ -581,143 +593,10 @@ a.sh-stat:focus-visible {
     color: #0a3a2c;
 }
 
-.sh-modal label {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
 
-.sh-modal .form-control {
-    background: #f4f4f4;
-    border: 0;
-    border-radius: 12px;
-    min-height: 46px;
-    font-size: 14px;
-    padding: 10px 16px;
-}
-
-    .sh-modal .form-control:focus {
-        background: #f4f4f4;
-    }
-
-.sh-var-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-    align-items: center;
-}
-
-    .sh-var-row .name {
-        flex: 1 1 60%;
-    }
-
-    .sh-var-row .price {
-        flex: 0 0 140px;
-    }
-
-.sh-var-remove {
-    flex: 0 0 38px;
-    height: 38px;
-    border: 0;
-    border-radius: 10px;
-    background: #fde8e8;
-    color: #c0392b;
-}
-
-.sh-link-btn {
-    background: none;
-    border: 0;
-    color: #0f6b52;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 0;
-}
-
-    .sh-link-btn:hover {
-        color: #0a3a2c;
-    }
-
-/* ---------- Users page ---------- */
-.sh-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-}
-
-.sh-search {
-    position: relative;
-    flex: 1 1 280px;
-    max-width: 380px;
-}
-
-    .sh-search i {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #8aa39b;
-        pointer-events: none;
-    }
-
-    .sh-search input {
-        width: 100%;
-        height: 46px;
-        border: 0;
-        border-radius: 14px;
-        background: #f4f9f7;
-        padding: 0 16px 0 42px;
-        font-size: 14px;
-        outline: none;
-        transition: box-shadow .2s, background .2s;
-    }
-
-        .sh-search input:focus {
-            background: #fff;
-            box-shadow: 0 0 0 2px rgba(34,181,143,.4);
-        }
-
-.sh-count-pill {
-    background: #c9efe2;
-    color: #0a3a2c;
-    border-radius: 20px;
-    padding: 7px 16px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-.sh-user-cell {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.sh-user-avatar {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #22b58f, #0a3a2c);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-}
-
-/* Table ki row par hover */
-.sh-data-table tbody tr td {
-    transition: background .2s;
-}
-
-.sh-data-table tbody tr:hover td {
-    background: #e9f6f1;
-}
+/* =========================================================
+   PART 4: RESPONSIVE (tablet aur mobile)
+========================================================= */
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -731,21 +610,19 @@ a.sh-stat:focus-visible {
 }
 
 @media (max-width: 860px) {
-    .sh-dash {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-
-    .sh-side {
-        grid-column: 1;
-        width: 100%;
-        position: static;
+    /* Mobile par menu upar aa jata hai, is liye poora page normal scroll karega */
+    body.sh-dash-body {
         height: auto;
         overflow: visible;
     }
 
-    .sh-dash-main {
-        grid-column: 1;
+    .sh-dash {
+        display: block;
+    }
+
+    .sh-side,
+    .sh-dash-scroll {
+        overflow: visible;
     }
 
     .sh-side-inner {
@@ -782,12 +659,4 @@ a.sh-stat:focus-visible {
     .sh-banner h1 {
         font-size: 26px;
     }
-
-    .sh-var-row {
-        flex-wrap: wrap;
-    }
-
-        .sh-var-row .price {
-            flex: 1 1 auto;
-        }
 }
