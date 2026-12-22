@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 // AppDbContext database connection ke liye
 using mywebapp.Data;
-using mywebapp.Dto;
+using mywebapp.Models;
 
 
 namespace mywebapp.Controllers
@@ -37,8 +37,20 @@ namespace mywebapp.Controllers
         // URL: /Dashboard/Index     View: Index.cshtml
         // =====================================================
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            // Products: database se asal ginti
+            ViewBag.ProductCount = await _context.Products.CountAsync();
+
+            //// Orders: database se asal ginti
+            //ViewBag.OrderCount = await _context.Orders.CountAsync();
+
+            //// Customers: database se asal ginti
+            //ViewBag.CustomerCount = await _context.Customers.CountAsync();
+
+            //// Revenue: tamam orders ki raqam ka total
+            //ViewBag.Revenue = await _context.Orders.SumAsync(o => o.TotalAmount);
+
             return View();
         }
 
@@ -48,20 +60,75 @@ namespace mywebapp.Controllers
         // URL: /Dashboard/Products  View: Products.cshtml
         // =====================================================
 
+        // Database se tamam products dikhane ke liye
         public async Task<IActionResult> Products()
         {
-            // Database se tamam products retrieve karo
-            var list = await _context.Products.Select(p => new ProductDto
-            {
-                ProductId = p.ProductId,
-                ProductName = p.ProductName,
-                ProductDescription = p.ProductDescription,
-                ProductPrice = p.ProductPrice,
-                ProductVariation = p.ProductVariation
-            }).ToListAsync();
+            var list = await _context.Products.ToListAsync();
 
-            // Products ka data Products.cshtml ko bhejo
             return View(list);
+        }
+
+        // Naya product save ya purana update karne ke liye
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveProduct(Product input)
+        {
+            if (string.IsNullOrWhiteSpace(input.ProductName))
+            {
+                TempData["Error"] = "Product name is required.";
+                return RedirectToAction(nameof(Products));
+            }
+
+            // Description khali ho to null ke bajaye khali text
+            input.ProductDescription ??= "";
+
+            if (input.ProductId == 0)
+            {
+                // Naya product (ID database khud dega)
+                _context.Products.Add(input);
+            }
+            else
+            {
+                // Purana product dhoondo aur us ki values badlo
+                var product = await _context.Products.FindAsync(input.ProductId);
+
+                if (product == null)
+                {
+                    TempData["Error"] = "Product not found.";
+                    return RedirectToAction(nameof(Products));
+                }
+
+                product.ProductName = input.ProductName;
+                product.ProductDescription = input.ProductDescription;
+                product.ProductPrice = input.ProductPrice;
+                product.ProductVariation = input.ProductVariation;
+            }
+
+            // Yahin data database mein save hota hai
+            await _context.SaveChangesAsync();
+
+            TempData["Message"] = "Product saved successfully.";
+            return RedirectToAction(nameof(Products));
+        }
+
+        // Product delete karne ke liye
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+
+            if (product == null)
+            {
+                TempData["Error"] = "Product not found.";
+                return RedirectToAction(nameof(Products));
+            }
+
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+
+            TempData["Message"] = "Product deleted successfully.";
+            return RedirectToAction(nameof(Products));
         }
 
 

@@ -25,30 +25,30 @@
         </a>
     </div>
 
-    @* Dashboard statistics (-- ki jagah baad mein database ka data aayega) *@
+    @* Dashboard statistics (values DashboardController ke Index() se aati hain) *@
     <div class="sh-stats">
 
         <a asp-controller="Dashboard" asp-action="Orders" class="sh-stat">
             <div class="ico"><i class="bi bi-bag"></i></div>
-            <div><small>Total Orders</small><h3>--</h3></div>
+            <div><small>Total Orders</small><h3>@ViewBag.OrderCount</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
         <a asp-controller="Dashboard" asp-action="Products" class="sh-stat">
             <div class="ico"><i class="bi bi-box-seam"></i></div>
-            <div><small>Products</small><h3>--</h3></div>
+            <div><small>Products</small><h3>@ViewBag.ProductCount</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
         <a asp-controller="Dashboard" asp-action="Customers" class="sh-stat">
             <div class="ico"><i class="bi bi-people"></i></div>
-            <div><small>Customers</small><h3>--</h3></div>
+            <div><small>Customers</small><h3>@ViewBag.CustomerCount</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
 
         <a asp-controller="Dashboard" asp-action="Revenue" class="sh-stat">
             <div class="ico"><i class="bi bi-graph-up-arrow"></i></div>
-            <div><small>Revenue</small><h3>--</h3></div>
+            <div><small>Revenue</small><h3>Rs @ViewBag.Revenue</h3></div>
             <i class="bi bi-arrow-up-right go"></i>
         </a>
     </div>

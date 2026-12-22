@@ -1,7 +1,10 @@
 ﻿@* =========================================================
    FILE: Views/Dashboard/Products.cshtml
-   Products Add / Edit / Delete (HTML, CSS aur JS isi file mein).
+   Products database se dikhana, add, edit aur delete karna.
    ========================================================= *@
+@* Controller se database ke products yahan aate hain *@
+@model List<mywebapp.Models.Product>
+
 @{
     ViewBag.Title = "Products";
     Layout = "_DashboardLayout";
@@ -106,9 +109,7 @@
 </style>
 
 @* =========================================================
-   3. PRODUCTS SECTION
-   Products display karne aur Add Product form open karne ke liye.
-   Product data abhi is file ki script mein frontend par manage hota hai.
+   PRODUCTS LIST
    ========================================================= *@
 <section class="sh-section" id="sec-products">
 
@@ -118,52 +119,100 @@
             <p>Add, update and delete your products.</p>
         </div>
 
-        @* Add Product modal open karne ka button *@
         <button type="button" class="btn sh-btn-dark" id="btnAdd">
             <i class="bi bi-plus-lg"></i> Add product
         </button>
     </div>
 
+    @* Save / delete ke baad controller ka message *@
+    @if (TempData["Message"] is string okMsg)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @okMsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] is string errMsg)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errMsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
     <div class="sh-panel">
 
-        @* Jab products available na hon to ye message show hoga *@
-        <div class="sh-empty" id="emptyState">
-            <i class="bi bi-box-seam"></i>
-            No products yet. Click <strong>Add product</strong> to create your first one.
-        </div>
+        @if (Model == null || !Model.Any())
+        {
+            <div class="sh-empty">
+                <i class="bi bi-box-seam"></i>
+                No products yet. Click <strong>Add product</strong> to create your first one.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="sh-data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Variations</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var p = Model[i];
 
-        @* Products ki table: JavaScript ismein rows add karega *@
-        <div class="table-responsive" id="tableWrap" style="display:none;">
-            <table class="sh-data-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Product name</th>
-                        <th>Description</th>
-                        <th>Price</th>
-                        <th>Variations</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="productRows"></tbody>
-            </table>
-        </div>
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td><strong>@p.ProductName</strong></td>
+                                <td class="sh-desc">@p.ProductDescription</td>
+                                <td>Rs @p.ProductPrice</td>
+
+                                @* Variations ko neeche wali script badges banati hai *@
+                                <td class="js-vars" data-variation="@p.ProductVariation"></td>
+
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="sh-icon-btn edit js-edit" title="Edit"
+                                            data-id="@p.ProductId"
+                                            data-name="@p.ProductName"
+                                            data-description="@p.ProductDescription"
+                                            data-price="@p.ProductPrice"
+                                            data-variation="@p.ProductVariation">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                    <button type="button" class="sh-icon-btn delete js-del" title="Delete"
+                                            data-id="@p.ProductId"
+                                            data-name="@p.ProductName">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
 
     </div>
 </section>
 
 
 @* =========================================================
-   9. ADD / EDIT PRODUCT MODAL
-   Neeche wali script is modal ko open, edit aur save karta hai.
+   ADD / EDIT MODAL
+   Form DashboardController ke SaveProduct() ko data bhejta hai.
+   Har input ka "name" Product model ki property jaisa hai.
    ========================================================= *@
 <div class="modal fade sh-modal" id="productModal" tabindex="-1" aria-hidden="true">
-
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
 
-            @* Product add/update form: JavaScript submit handle karta hai *@
-            <form id="productForm">
+            <form id="productForm" method="post" asp-controller="Dashboard" asp-action="SaveProduct">
 
                 <div class="modal-header border-0">
                     <h5 class="modal-title" id="productModalTitle">Add product</h5>
@@ -172,54 +221,46 @@
 
                 <div class="modal-body">
 
-                    @* Product ki ID: 0 ka matlab new product *@
-                    <input type="hidden" id="pId" value="0" />
+                    @* 0 = naya product, warna edit ho raha hai *@
+                    <input type="hidden" id="pId" name="ProductId" value="0" />
+
+                    @* Tamam variations ek text (JSON) ban kar yahan aati hain *@
+                    <input type="hidden" id="pVariation" name="ProductVariation" />
 
                     <div class="row g-3">
-
-                        @* Product name *@
                         <div class="col-md-8">
                             <label for="pName">Product name</label>
-                            <input type="text" id="pName" class="form-control"
+                            <input type="text" id="pName" name="ProductName" class="form-control"
                                    placeholder="Enter product name" required />
                         </div>
 
-                        @* Product price *@
                         <div class="col-md-4">
                             <label for="pPrice">Price (Rs)</label>
-                            <input type="number" id="pPrice" class="form-control"
+                            <input type="number" id="pPrice" name="ProductPrice" class="form-control"
                                    step="0.01" min="0" placeholder="0.00" required />
                         </div>
 
-                        @* Product description *@
                         <div class="col-12">
                             <label for="pDescription">Description</label>
-                            <textarea id="pDescription" class="form-control"
+                            <textarea id="pDescription" name="ProductDescription" class="form-control"
                                       rows="3" placeholder="Write a short description"></textarea>
                         </div>
 
-                        @* Product variations add karne ka area *@
                         <div class="col-12">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <label class="mb-0">Product variations</label>
-
                                 <button type="button" class="sh-link-btn" id="btnAddVariation">
                                     <i class="bi bi-plus-circle"></i> Add variation
                                 </button>
                             </div>
-
-                            @* JavaScript yahan variation rows add karega *@
                             <div id="variationRows"></div>
-
                             <small class="text-muted">
-                                Example: "Size - Large" with extra price 200. Leave extra price empty if there is none.
+                                Example: "Size - Large" with extra price 200.
                             </small>
                         </div>
-
                     </div>
                 </div>
 
-                @* Form cancel aur save buttons *@
                 <div class="modal-footer border-0">
                     <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn sh-btn-dark">Save product</button>
@@ -232,32 +273,28 @@
 
 
 @* =========================================================
-   10. DELETE PRODUCT MODAL
-   Product delete karne se pehle confirmation show karta hai.
+   DELETE MODAL
+   Form DashboardController ke DeleteProduct() ko id bhejta hai.
    ========================================================= *@
 <div class="modal fade sh-modal" id="deleteModal" tabindex="-1" aria-hidden="true">
-
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content">
 
-            <div class="modal-body text-center pt-4">
-                <div style="font-size:42px;color:#c0392b;">
-                    <i class="bi bi-trash3"></i>
+            <form method="post" asp-controller="Dashboard" asp-action="DeleteProduct">
+
+                <div class="modal-body text-center pt-4">
+                    <div style="font-size:42px;color:#c0392b;"><i class="bi bi-trash3"></i></div>
+                    <h5 class="modal-title mt-2">Delete product?</h5>
+                    <p class="text-muted mt-2 mb-0">"<span id="delName"></span>" will be removed.</p>
+                    <input type="hidden" name="id" id="delId" />
                 </div>
 
-                <h5 class="modal-title mt-2">Delete product?</h5>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn sh-btn-danger">Delete</button>
+                </div>
 
-                <p class="text-muted mt-2 mb-0">
-                    "<span id="delName"></span>" will be removed.
-                </p>
-            </div>
-
-            @* Product delete confirm aur cancel buttons *@
-            <div class="modal-footer border-0 justify-content-center">
-                <button type="button" class="btn sh-btn-light" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn sh-btn-danger" id="btnConfirmDelete">Delete</button>
-            </div>
-
+            </form>
         </div>
     </div>
 </div>
@@ -266,412 +303,101 @@
 @* ---------- Is page ki JavaScript ---------- *@
 @section Scripts {
     <script>
-        /* =========================================================
-           PRODUCTS MANAGEMENT
-           Add, Edit, Delete Products aur Variations
-        ========================================================= */
-
         (function () {
             'use strict';
 
-
-            /* ---------------------------------------------------------
-               1. Product Variables
-
-               products = products ka temporary frontend data
-               nextId = naye product ki ID
-               deleteId = delete hone wale product ki ID
-            --------------------------------------------------------- */
-
-            var products = [];
-            var nextId = 1;
-            var deleteId = null;
-
-
-            /* ---------------------------------------------------------
-               2. Bootstrap Modals
-
-               Add/Edit Product aur Delete Product ke popup initialize
-               karte hain.
-            --------------------------------------------------------- */
-
-            var productModal = new bootstrap.Modal(
-                document.getElementById('productModal')
-            );
-
-            var deleteModal = new bootstrap.Modal(
-                document.getElementById('deleteModal')
-            );
-
-            // Product variations ke rows ka container
+            var productModal = new bootstrap.Modal(document.getElementById('productModal'));
+            var deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
             var rows = document.getElementById('variationRows');
 
+            // Database wale text ko variations ki list banata hai
+            function readVariations(text) {
+                if (!text) return [];
+                try {
+                    var list = JSON.parse(text);
+                    if (Array.isArray(list)) return list;
+                } catch (e) { /* purana saada text */ }
+                return [{ name: text, price: 0 }];
+            }
 
-            /* ---------------------------------------------------------
-               3. Escape Function
+            // Table mein variations ke badges
+            document.querySelectorAll('.js-vars').forEach(function (cell) {
+                var list = readVariations(cell.dataset.variation);
+                if (!list.length) cell.textContent = '—';
 
-               User ke input mein HTML special characters ko safe text
-               mein convert karta hai.
-               Isse HTML injection ka risk kam hota hai.
-            --------------------------------------------------------- */
-
-            function esc(s) {
-                return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-                    return {
-                        '&': '&amp;',
-                        '<': '&lt;',
-                        '>': '&gt;',
-                        '"': '&quot;',
-                        "'": '&#39;'
-                    }[c];
+                list.forEach(function (v) {
+                    var badge = document.createElement('span');
+                    badge.className = 'sh-badge';
+                    badge.textContent = v.name + (v.price > 0 ? ' +' + v.price : '');
+                    cell.appendChild(badge);
                 });
-            }
+            });
 
-
-            /* ---------------------------------------------------------
-               4. Render Function
-
-               Products array ka data HTML table mein display karta hai.
-               Product add, edit ya delete hone par table update hoti hai.
-            --------------------------------------------------------- */
-
-            function render() {
-
-                var body = document.getElementById('productRows');
-
-                // Agar products available hain to empty message hide karo
-                document.getElementById('emptyState').style.display =
-                    products.length ? 'none' : '';
-
-                // Products table ko show/hide karo
-                document.getElementById('tableWrap').style.display =
-                    products.length ? '' : 'none';
-
-
-                // Products ko reverse order mein table mein display karo
-                body.innerHTML = products.slice().reverse().map(function (p) {
-
-                    // Product variations display karna
-                    var vars = p.variations.length
-                        ? p.variations.map(function (v) {
-
-                            return '<span class="sh-badge">' +
-                                esc(v.name) +
-                                (v.price > 0 ? ' +' + v.price : '') +
-                                '</span>';
-
-                        }).join('')
-
-                        : '<span class="text-muted">—</span>';
-
-
-                    // Product ki complete table row
-                    return '<tr>' +
-
-                        '<td>' + p.id + '</td>' +
-
-                        '<td><strong>' + esc(p.name) + '</strong></td>' +
-
-                        '<td class="sh-desc">' + esc(p.description) + '</td>' +
-
-                        '<td>Rs ' +
-                        Number(p.price).toLocaleString(undefined, {
-                            minimumFractionDigits: 2
-                        }) +
-                        '</td>' +
-
-                        '<td>' + vars + '</td>' +
-
-                        '<td class="text-end text-nowrap">' +
-
-                        // Edit product button
-                        '<button type="button" class="sh-icon-btn edit" title="Edit" data-edit="' +
-                        p.id +
-                        '"><i class="bi bi-pencil-square"></i></button>' +
-
-                        // Delete product button
-                        '<button type="button" class="sh-icon-btn delete" title="Delete" data-del="' +
-                        p.id +
-                        '"><i class="bi bi-trash3"></i></button>' +
-
-                        '</td></tr>';
-
-                }).join('');
-            }
-
-
-            /* ---------------------------------------------------------
-               5. Add Variation Row
-
-               Product form mein new variation input fields add karta hai.
-               Example: Size - Large, Extra Price 200.
-            --------------------------------------------------------- */
-
+            // Form mein variation ki ek row
             function addRow(name, price) {
-
                 var div = document.createElement('div');
-
                 div.className = 'sh-var-row';
-
                 div.innerHTML =
                     '<input type="text" class="form-control name" placeholder="e.g. Size - Large" />' +
-
                     '<input type="number" step="0.01" min="0" class="form-control price" placeholder="Extra price" />' +
-
                     '<button type="button" class="sh-var-remove" title="Remove"><i class="bi bi-x-lg"></i></button>';
 
-
-                // Variation name set karo
                 div.querySelector('.name').value = name || '';
-
-                // Variation price set karo
-                div.querySelector('.price').value =
-                    (price && price > 0) ? price : '';
-
-
-                // Remove button click hone par variation row remove karo
+                div.querySelector('.price').value = price > 0 ? price : '';
                 div.querySelector('.sh-var-remove').addEventListener('click', function () {
                     div.remove();
                 });
-
-                // Variation row ko form mein add karo
                 rows.appendChild(div);
             }
 
-
-            /* ---------------------------------------------------------
-               6. Open Product Form
-
-               Add aur Edit dono ke liye same modal use hota hai.
-               Title aur product ki details modal mein set hoti hain.
-            --------------------------------------------------------- */
-
-            function openForm(title, p) {
-
+            // Add aur Edit dono isi form ko kholte hain
+            function openForm(title, data) {
                 document.getElementById('productModalTitle').textContent = title;
+                document.getElementById('pId').value = data.id || 0;
+                document.getElementById('pName').value = data.name || '';
+                document.getElementById('pPrice').value = data.price || '';
+                document.getElementById('pDescription').value = data.description || '';
 
-                document.getElementById('pId').value = p.id;
-
-                document.getElementById('pName').value = p.name;
-
-                document.getElementById('pPrice').value = p.price;
-
-                document.getElementById('pDescription').value = p.description;
-
-
-                // Purani variation rows clear karo
                 rows.innerHTML = '';
-
-                // Existing variations dobara form mein add karo
-                p.variations.forEach(function (v) {
+                readVariations(data.variation).forEach(function (v) {
                     addRow(v.name, v.price);
                 });
-
-                // Product modal open karo
                 productModal.show();
             }
 
-
-            /* ---------------------------------------------------------
-               7. Add Product Button
-
-               Add Product button click hone par empty form open hota hai.
-               ID 0 ka matlab hai ke ye naya product hai.
-            --------------------------------------------------------- */
-
             document.getElementById('btnAdd').addEventListener('click', function () {
-
-                openForm('Add product', {
-                    id: 0,
-                    name: '',
-                    price: '',
-                    description: '',
-                    variations: []
-                });
-
+                openForm('Add product', {});
             });
-
-
-            /* ---------------------------------------------------------
-               8. Add Variation Button
-
-               Product form mein extra variation row add karta hai.
-            --------------------------------------------------------- */
 
             document.getElementById('btnAddVariation').addEventListener('click', function () {
-
                 addRow('', '');
-
             });
 
-
-            /* ---------------------------------------------------------
-               9. Edit / Delete Product Buttons
-
-               Product table ke andar Edit ya Delete button click hone
-               par us product ka data find kiya jata hai.
-            --------------------------------------------------------- */
-
-            document.getElementById('productRows').addEventListener('click', function (e) {
-
-                var editBtn = e.target.closest('[data-edit]');
-
-                var delBtn = e.target.closest('[data-del]');
-
-
-                // Edit button click
-                if (editBtn) {
-
-                    var p = products.find(function (x) {
-                        return x.id == editBtn.dataset.edit;
-                    });
-
-                    if (p) {
-                        openForm('Edit product', p);
-                    }
-                }
-
-
-                // Delete button click
-                if (delBtn) {
-
-                    var d = products.find(function (x) {
-                        return x.id == delBtn.dataset.del;
-                    });
-
-                    if (d) {
-
-                        // Delete hone wale product ki ID save karo
-                        deleteId = d.id;
-
-                        // Confirmation modal mein product name show karo
-                        document.getElementById('delName').textContent = d.name;
-
-                        // Delete confirmation modal open karo
-                        deleteModal.show();
-                    }
-                }
-
+            document.querySelectorAll('.js-edit').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    openForm('Edit product', btn.dataset);
+                });
             });
 
+            document.querySelectorAll('.js-del').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.getElementById('delId').value = btn.dataset.id;
+                    document.getElementById('delName').textContent = btn.dataset.name;
+                    deleteModal.show();
+                });
+            });
 
-            /* ---------------------------------------------------------
-               10. Save Product
-
-               Product form submit hone par:
-               - Form data collect hota hai
-               - Variations collect hoti hain
-               - New product add hota hai ya existing update hota hai
-            --------------------------------------------------------- */
-
-            document.getElementById('productForm').addEventListener('submit', function (e) {
-
-                // Default form submission stop karo
-                e.preventDefault();
-
-
-                // Product variations collect karo
-                var variations = [];
-
+            // Submit se pehle variations ko hidden input mein daalo.
+            // Form ko rokte nahi, wo controller ke paas jata hai.
+            document.getElementById('productForm').addEventListener('submit', function () {
+                var list = [];
                 rows.querySelectorAll('.sh-var-row').forEach(function (r) {
-
-                    var n = r.querySelector('.name').value.trim();
-
-                    var pr = parseFloat(r.querySelector('.price').value) || 0;
-
-                    // Sirf woh variations add karo jinka name available hai
-                    if (n) {
-                        variations.push({
-                            name: n,
-                            price: pr
-                        });
-                    }
-
+                    var name = r.querySelector('.name').value.trim();
+                    var price = parseFloat(r.querySelector('.price').value) || 0;
+                    if (name) list.push({ name: name, price: price });
                 });
-
-
-                // Product ID read karo
-                var id = parseInt(document.getElementById('pId').value, 10);
-
-
-                // Product form ka data collect karo
-                var data = {
-
-                    name: document.getElementById('pName').value.trim(),
-
-                    price: parseFloat(document.getElementById('pPrice').value) || 0,
-
-                    description: document.getElementById('pDescription').value.trim(),
-
-                    variations: variations
-
-                };
-
-
-                // ID 0 hai to new product add karo
-                if (id === 0) {
-
-                    data.id = nextId++;
-
-                    products.push(data);
-
-                }
-
-                // ID 0 nahi hai to existing product update karo
-                else {
-
-                    var idx = products.findIndex(function (x) {
-                        return x.id === id;
-                    });
-
-                    data.id = id;
-
-                    if (idx > -1) {
-                        products[idx] = data;
-                    }
-                }
-
-
-                // Modal close karo
-                productModal.hide();
-
-                // Updated products table display karo
-                render();
-
+                document.getElementById('pVariation').value = JSON.stringify(list);
             });
-
-
-            /* ---------------------------------------------------------
-               11. Confirm Product Delete
-
-               Delete confirmation button click hone par selected product
-               products array se remove hota hai.
-            --------------------------------------------------------- */
-
-            document.getElementById('btnConfirmDelete').addEventListener('click', function () {
-
-                // Selected product remove karo
-                products = products.filter(function (x) {
-                    return x.id !== deleteId;
-                });
-
-                // Delete modal close karo
-                deleteModal.hide();
-
-                // Table update karo
-                render();
-
-            });
-
-
-            /* ---------------------------------------------------------
-               12. Initial Render
-
-               Page load hone par products table initialize karo.
-            --------------------------------------------------------- */
-
-            render();
-
         })();
     </script>
 }
